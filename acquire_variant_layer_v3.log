@@ -1,0 +1,100 @@
+2026-08-27 18:45:13,243 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 18:45:57,054 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 18:45:57,057 | INFO | Auto-discovered urn_mavedb_00000068-a-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-a-1_scores.csv
+2026-08-27 18:46:12,950 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 18:46:12,966 | INFO | Auto-discovered urn_mavedb_00000068-a-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-a-1_scores.csv
+2026-08-27 18:46:12,969 | INFO | Auto-discovered urn_mavedb_00000068-b-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-b-1_scores.csv
+2026-08-27 18:46:24,641 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 18:46:24,644 | INFO | Auto-discovered urn_mavedb_00000068-a-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-a-1_scores.csv
+2026-08-27 18:46:24,648 | INFO | Auto-discovered urn_mavedb_00000068-b-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-b-1_scores.csv
+2026-08-27 18:46:24,652 | INFO | Auto-discovered urn_mavedb_00000068-c-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-c-1_scores.csv
+2026-08-27 18:46:24,652 | INFO | No --output given, defaulting to C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv
+2026-08-27 18:46:24,655 | INFO | ============================================================
+2026-08-27 18:46:24,655 | INFO | SELF-TEST: normalize_protein_variant
+2026-08-27 18:46:24,656 | INFO | ============================================================
+2026-08-27 18:46:24,656 | INFO |   [PASS] fixture 1: input='NP_000537.3:p.Arg175His' expected='p.Arg175His' actual='p.Arg175His'
+2026-08-27 18:46:24,657 | INFO |   [PASS] fixture 2: input='p.Met384=' expected='p.Met384=' actual='p.Met384='
+2026-08-27 18:46:24,657 | INFO |   [PASS] fixture 3: input=None expected=None actual=None
+2026-08-27 18:46:24,657 | INFO |   [PASS] fixture 4: input='p.Asp391Glu' expected='p.Asp391Glu' actual='p.Asp391Glu'
+2026-08-27 18:46:24,658 | INFO |   [PASS] fixture 5: input='' expected=None actual=None
+2026-08-27 18:46:24,658 | INFO | Self-test: PASS (5/5 synthetic fixtures matched expected values)
+2026-08-27 18:46:24,659 | INFO | ============================================================
+2026-08-27 18:46:24,785 | INFO | Extracted 601 VUS rows from v2, VCV IDs stripped to bare form (e.g. VCV004189277)
+2026-08-27 18:46:24,786 | INFO | Step 2a: resolving VCV accessions to numeric ClinVar UIDs (esummary requires UIDs, not accessions)
+2026-08-27 18:46:26,453 | INFO |   resolve batch 1/4: 200 UIDs found for 200 accessions
+2026-08-27 18:46:28,203 | INFO |   resolve batch 2/4: 200 UIDs found for 200 accessions
+2026-08-27 18:46:29,530 | INFO |   resolve batch 3/4: 200 UIDs found for 200 accessions
+2026-08-27 18:46:30,251 | INFO |   resolve batch 4/4: 1 UIDs found for 1 accessions
+2026-08-27 18:46:30,251 | INFO | VCV->UID resolution: 601/601 resolved, 0 unresolved
+2026-08-27 18:46:30,253 | INFO | Step 2b: fetching full summaries for 601 resolved UIDs to extract HGVSp
+2026-08-27 18:46:31,214 | INFO |   batch 1/4 done (200 records, 200 with HGVSp)
+2026-08-27 18:46:31,941 | INFO |   batch 2/4 done (200 records, 200 with HGVSp)
+2026-08-27 18:46:32,662 | INFO |   batch 3/4 done (200 records, 200 with HGVSp)
+2026-08-27 18:46:33,372 | INFO |   batch 4/4 done (1 records, 1 with HGVSp)
+2026-08-27 18:46:33,389 | INFO | ClinVar pull complete: 601 rows, 0 missing HGVSp (0.0%)
+2026-08-27 18:46:33,489 | INFO | Loaded 24822 MaveDB rows from 3 local files
+2026-08-27 18:46:33,511 | INFO | VUS rows enriched with protein_variant: 601/601
+2026-08-27 18:46:33,955 | INFO | MaveDB-sourced rows enriched with protein_variant: 24822/24822
+2026-08-27 18:46:34,222 | INFO | WROTE C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv: 29316 rows, 15 columns
+2026-08-27 18:46:34,236 | INFO | Total protein_variant coverage: 25423/29316 (86.7%)
+2026-08-27 18:46:34,243 | INFO | VUS-specific protein_variant coverage: 601/601 (100.0%)
+2026-08-27 23:33:34,366 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 23:33:34,369 | INFO | Auto-discovered urn_mavedb_00000068-a-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-a-1_scores.csv
+2026-08-27 23:33:34,372 | INFO | Auto-discovered urn_mavedb_00000068-b-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-b-1_scores.csv
+2026-08-27 23:33:34,376 | INFO | Auto-discovered urn_mavedb_00000068-c-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-c-1_scores.csv
+2026-08-27 23:33:34,376 | INFO | No --output given, defaulting to C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv
+2026-08-27 23:33:34,379 | INFO | ============================================================
+2026-08-27 23:33:34,379 | INFO | SELF-TEST: normalize_protein_variant
+2026-08-27 23:33:34,379 | INFO | ============================================================
+2026-08-27 23:33:34,380 | INFO |   [PASS] fixture 1: input='NP_000537.3:p.Arg175His' expected='p.Arg175His' actual='p.Arg175His'
+2026-08-27 23:33:34,380 | INFO |   [PASS] fixture 2: input='p.Met384=' expected='p.Met384=' actual='p.Met384='
+2026-08-27 23:33:34,381 | INFO |   [PASS] fixture 3: input=None expected=None actual=None
+2026-08-27 23:33:34,381 | INFO |   [PASS] fixture 4: input='p.Asp391Glu' expected='p.Asp391Glu' actual='p.Asp391Glu'
+2026-08-27 23:33:34,381 | INFO |   [PASS] fixture 5: input='' expected=None actual=None
+2026-08-27 23:33:34,382 | INFO |   [PASS] fixture 6: input='c.1182A>C (p.Ter394Cys)' expected='p.Ter394Cys' actual='p.Ter394Cys'
+2026-08-27 23:33:34,382 | INFO |   [PASS] fixture 7: input='c.1173C>G (p.Asp391Glu)' expected='p.Asp391Glu' actual='p.Asp391Glu'
+2026-08-27 23:33:34,382 | INFO |   [PASS] fixture 8: input='c.524G>A (p.Arg175His)' expected='p.Arg175His' actual='p.Arg175His'
+2026-08-27 23:33:34,383 | INFO | Self-test: PASS (8/8 synthetic fixtures matched expected values, including real ClinVar combined-descriptor format)
+2026-08-27 23:33:34,383 | INFO | ============================================================
+2026-08-27 23:33:34,529 | INFO | Extracted 601 VUS rows from v2, VCV IDs stripped to bare form (e.g. VCV004189277)
+2026-08-27 23:33:34,529 | INFO | Step 2a: resolving VCV accessions to numeric ClinVar UIDs (esummary requires UIDs, not accessions)
+2026-08-27 23:33:35,957 | INFO |   resolve batch 1/4: 200 UIDs found for 200 accessions
+2026-08-27 23:33:37,143 | INFO |   resolve batch 2/4: 200 UIDs found for 200 accessions
+2026-08-27 23:33:38,373 | INFO |   resolve batch 3/4: 200 UIDs found for 200 accessions
+2026-08-27 23:34:17,059 | INFO | Auto-discovered variant_layer_features_v2.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v2.csv
+2026-08-27 23:34:17,063 | INFO | Auto-discovered urn_mavedb_00000068-a-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-a-1_scores.csv
+2026-08-27 23:34:17,069 | INFO | Auto-discovered urn_mavedb_00000068-b-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-b-1_scores.csv
+2026-08-27 23:34:17,073 | INFO | Auto-discovered urn_mavedb_00000068-c-1_scores.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\urn_mavedb_00000068-c-1_scores.csv
+2026-08-27 23:34:17,074 | INFO | No --output given, defaulting to C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv
+2026-08-27 23:34:17,076 | INFO | ============================================================
+2026-08-27 23:34:17,076 | INFO | SELF-TEST: normalize_protein_variant
+2026-08-27 23:34:17,076 | INFO | ============================================================
+2026-08-27 23:34:17,077 | INFO |   [PASS] fixture 1: input='NP_000537.3:p.Arg175His' expected='p.Arg175His' actual='p.Arg175His'
+2026-08-27 23:34:17,077 | INFO |   [PASS] fixture 2: input='p.Met384=' expected='p.Met384=' actual='p.Met384='
+2026-08-27 23:34:17,078 | INFO |   [PASS] fixture 3: input=None expected=None actual=None
+2026-08-27 23:34:17,078 | INFO |   [PASS] fixture 4: input='p.Asp391Glu' expected='p.Asp391Glu' actual='p.Asp391Glu'
+2026-08-27 23:34:17,078 | INFO |   [PASS] fixture 5: input='' expected=None actual=None
+2026-08-27 23:34:17,078 | INFO |   [PASS] fixture 6: input='c.1182A>C (p.Ter394Cys)' expected='p.Ter394Cys' actual='p.Ter394Cys'
+2026-08-27 23:34:17,079 | INFO |   [PASS] fixture 7: input='c.1173C>G (p.Asp391Glu)' expected='p.Asp391Glu' actual='p.Asp391Glu'
+2026-08-27 23:34:17,079 | INFO |   [PASS] fixture 8: input='c.524G>A (p.Arg175His)' expected='p.Arg175His' actual='p.Arg175His'
+2026-08-27 23:34:17,079 | INFO | Self-test: PASS (8/8 synthetic fixtures matched expected values, including real ClinVar combined-descriptor format)
+2026-08-27 23:34:17,079 | INFO | ============================================================
+2026-08-27 23:34:17,193 | INFO | Extracted 601 VUS rows from v2, VCV IDs stripped to bare form (e.g. VCV004189277)
+2026-08-27 23:34:17,193 | INFO | Step 2a: resolving VCV accessions to numeric ClinVar UIDs (esummary requires UIDs, not accessions)
+2026-08-27 23:34:18,466 | INFO |   resolve batch 1/4: 200 UIDs found for 200 accessions
+2026-08-27 23:34:19,614 | INFO |   resolve batch 2/4: 200 UIDs found for 200 accessions
+2026-08-27 23:34:20,876 | INFO |   resolve batch 3/4: 200 UIDs found for 200 accessions
+2026-08-27 23:34:21,575 | INFO |   resolve batch 4/4: 1 UIDs found for 1 accessions
+2026-08-27 23:34:21,576 | INFO | VCV->UID resolution: 601/601 resolved, 0 unresolved
+2026-08-27 23:34:21,579 | INFO | Step 2b: fetching full summaries for 601 resolved UIDs to extract HGVSp
+2026-08-27 23:34:22,315 | INFO |   batch 1/4 done (200 records, 200 with HGVSp)
+2026-08-27 23:34:23,044 | INFO |   batch 2/4 done (200 records, 200 with HGVSp)
+2026-08-27 23:34:23,773 | INFO |   batch 3/4 done (200 records, 200 with HGVSp)
+2026-08-27 23:34:24,287 | INFO |   batch 4/4 done (1 records, 1 with HGVSp)
+2026-08-27 23:34:24,291 | INFO | ClinVar pull complete: 601 rows, 0 missing HGVSp (0.0%)
+2026-08-27 23:34:24,377 | INFO | Loaded 24822 MaveDB rows from 3 local files
+2026-08-27 23:34:24,398 | INFO | VUS rows enriched with protein_variant: 601/601
+2026-08-27 23:34:24,840 | INFO | MaveDB-sourced rows enriched with protein_variant: 24822/24822
+2026-08-27 23:34:25,093 | INFO | WROTE C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv: 29316 rows, 15 columns
+2026-08-27 23:34:25,095 | INFO | Total protein_variant coverage: 25423/29316 (86.7%)
+2026-08-27 23:34:25,098 | INFO | VUS-specific protein_variant coverage: 601/601 (100.0%)

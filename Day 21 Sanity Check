@@ -1,0 +1,90 @@
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+import math
+
+# Invented (non-empirical) layer scores, Day 21 manual sanity check only.
+# Scale: q_i in [0,1] per aggregate_metric_v1.md Section 1.
+#   q_i = 0  -> no information loss (transition fully deterministic /
+#               no predicted disruption)
+#   q_i = 1  -> total/maximal information loss (transition maximally
+#               disruptive as predicted by the underlying noisy-OR /
+#               gate / destabilization model)
+# NOTE: q_i is the RAW per-transition score already defined in
+# layers_v1.md (noisy-OR splicing output, NMD-gate/frame_type composite,
+# noisy-OR structural destabilization, structure->function score). It is
+# a predicted-disruption-magnitude scale, not a confidence/ambiguity
+# scale -- see the "What broke" note in aggregate_metric_v1.md, section
+# "Manual Sanity Checks (Day 21)", for why this distinction matters.
+#
+# Per the Transition 5 scope decision recorded in aggregate_metric_v1.md,
+# only Transitions 1-4 (Layer 1->2 through Layer 4->5) are scored and
+# composed into D(mu). Transition 5 (Layer 5->6, Function->Phenotype) is
+# a re-typing operation C(phi, Omega), not a scalar attenuation term, and
+# is excluded from this formula by prior decision -- it does not appear
+# below.
+scenarios = {
+    # Early nonsense (~residue 34 of a BRCA1-class gene), well upstream of
+    # the last exon-junction complex, not coincident with any splice site
+    # or exonic splicing enhancer/silencer motif. NMD hard gate fires;
+    # Transitions 3-4 inherit near-total predicted loss because the causal
+    # chain effectively terminates at Transition 2 (no stable protein
+    # product to fold or to link to function).
+    "clean_LOF":           [0.05, 0.95, 0.98, 0.98],
+
+    # Synonymous substitution (~residue 50), no predicted splice site or
+    # cryptic splice site disruption. Protein sequence is unchanged by
+    # definition, so downstream transitions carry near-zero predicted
+    # disruption.
+    "synonymous":          [0.02, 0.01, 0.01, 0.01],
+
+    # Missense variant with a genuinely intermediate profile: no splice or
+    # NMD involvement (T1-T2 confidently low), moderate predicted
+    # destabilization (DDGun-style proxy) combined with uncertain
+    # proximity to a protein-protein interaction interface (T3), and no
+    # strong pathway-level annotation pointing either direction (T4).
+    # T3/T4 are deliberately left at genuine midpoints rather than nudged
+    # toward either pole.
+    "ambiguous_missense":  [0.05, 0.03, 0.50, 0.50],
+}
+
+weights = [1, 1, 1, 1]  # w_i = 1 for i in {1,2,3,4}; provisional equal weighting, aggregate_metric_v1.md Section 2
+O_MAX = 50              # provisional common ceiling O_max,i = 50 for all i; [unvalidated], aggregate_metric_v1.md Section 1
+
+
+def aggregate_log_odds(layer_scores, weights, o_max=O_MAX):
+    """
+    Implements D(mu) exactly as specified in aggregate_metric_v1.md,
+    Sections 1-2:
+
+        O_i = 1 + (o_max - 1) * q_i          O_i in [1, o_max]
+        s_i = ln(O_i)                        s_i in [0, ln(o_max)]
+        D(mu) = sum_i w_i * s_i               (i = 1..4 only)
+
+    No alternative combination rule (product, average, bounded [0,1] loss,
+    etc.) is substituted here -- this function tests the formula already
+    committed to in the document, not a new one.
+    """
+    if len(layer_scores) != len(weights):
+        raise ValueError(
+            "layer_scores and weights must be the same length "
+            "(Transitions 1-4 only; Transition 5 is excluded by design)"
+        )
+    total = 0.0
+    for q_i, w_i in zip(layer_scores, weights):
+        if not (0.0 <= q_i <= 1.0):
+            raise ValueError(f"q_i={q_i} out of range [0,1]")
+        O_i = 1 + (o_max - 1) * q_i
+        s_i = math.log(O_i)
+        total += w_i * s_i
+    return total
+
+
+if __name__ == "__main__":
+    results = {name: aggregate_log_odds(scores, weights) for name, scores in scenarios.items()}
+
+    print("Day 21 manual sanity check -- D(mu) by scenario (ranked shortest to longest):\n")
+    for name, value in sorted(results.items(), key=lambda kv: kv[1]):
+        print(f"{name:20s} D(mu) = {value:.4f}")

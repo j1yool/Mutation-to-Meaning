@@ -1,0 +1,32 @@
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+import numpy as np
+
+# Synthetic layer transition scores (log-odds scale), NOT real data — placeholder
+# values only to test the aggregate formula's behavior under missing input.
+# Order: DNA->RNA, RNA->Protein, Protein->Structure, Structure->Pathway, Pathway->Phenotype
+layer_scores = np.array([1.8, 2.1, 2.5, 1.2, 2.0])
+n_layers = len(layer_scores)
+
+# Scenario A: complete data, equal weighting (your current provisional null model)
+weights_full = np.ones(n_layers) / n_layers
+score_full = np.sum(weights_full * layer_scores)
+print(f"Full-data aggregate score: {score_full:.3f}")
+
+# Scenario B: Layer 3 missing, zero-imputed (treated as neutral/no evidence)
+layer_scores_zero = layer_scores.copy()
+layer_scores_zero[2] = 0.0
+score_zero_impute = np.sum(weights_full * layer_scores_zero)
+print(f"Missing-layer, zero-imputed score: {score_zero_impute:.3f}")
+
+# Scenario C: Layer 3 missing, weights renormalized across remaining 4 layers
+available = np.delete(layer_scores, 2)
+weights_renorm = np.ones(len(available)) / len(available)
+score_renorm = np.sum(weights_renorm * available)
+print(f"Missing-layer, renormalized score: {score_renorm:.3f}")
+
+print(f"\nDelta (zero-impute vs full): {score_zero_impute - score_full:.3f}")
+print(f"Delta (renormalized vs full): {score_renorm - score_full:.3f}")

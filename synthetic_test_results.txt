@@ -1,0 +1,27 @@
+======================================================================
+SYNTHETIC STRUCTURAL FEATURE TEST -- Day 36 Block 4
+======================================================================
+
+Testing shared compute_burial() / compute_proximity() logic
+(confirmed identical between BRCA1 and TP53 scripts, Block 3)
+against hand-built synthetic ground truth.
+
+Raw values:
+  residue 1: q_3 (burial)=0.7000  q_4 (proximity)=0.8845
+  residue 2: q_3 (burial)=0.7000  q_4 (proximity)=0.9000
+  residue 3: q_3 (burial)=0.7000  q_4 (proximity)=0.8367
+  residue 4: q_3 (burial)=0.7000  q_4 (proximity)=0.8367
+  residue 5: q_3 (burial)=0.2000  q_4 (proximity)=0.0000
+
+TEST 1 -- burial direction (clustered residue 1 > isolated residue 5):
+  q_3[1]=0.7000 vs q_3[5]=0.2000  -> PASS
+TEST 2 -- isolated residue has minimum burial rank in the set:
+  q_3[5]=0.2000, min(all)=0.2000  -> PASS
+TEST 3 -- proximity direction (near residue 1 > far residue 5):
+  q_4[1]=0.8845 vs q_4[5]=0.0000  -> PASS
+TEST 4 -- far residue clips to exactly 0.0 beyond cutoff:
+  q_4[5]=0.0000  -> PASS
+
+======================================================================
+OVERALL: PASS -- shared logic verified correct against synthetic ground truth
+======================================================================

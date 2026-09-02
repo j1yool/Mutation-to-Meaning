@@ -1,0 +1,19 @@
+=== MISSING-COUNT DISTRIBUTION (per gene) ===
+
+TP53:
+  0 missing: 12348 (49.7%)
+  2 missing: 12474 (50.3%)
+
+BRCA1:
+  0 missing: 2600 (66.8%)
+  2 missing: 203 (5.2%)
+  3 missing: 1090 (28.0%)
+
+=== 'EXACTLY 1 MISSING' POPULATION (where A vs B policy diverges) ===
+Total rows with exactly 1 missing q-value: 0
+Series([], Name: count, dtype: int64)
+
+CONCLUSION: Zero rows have exactly 1 missing value. Comparison A (flag-as-undefined for 2+) and Comparison B (renormalize-for-exactly-1) are therefore IDENTICAL in practice for this dataset -- there is no case where the renormalize branch ever fires. The A vs B distinction is currently moot, not unresolved.
+
+=== CROSS-CHECK: variant_distance_scores_v1.csv ===
+Rows: 28715, columns: ['variant_id', 'gene', 'distance_score', 'n_missing_transitions', 'policy_action', 'function_class']

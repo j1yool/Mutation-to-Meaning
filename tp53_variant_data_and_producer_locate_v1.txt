@@ -1,0 +1,100 @@
+=== TP53 Variant Data + Producer Script Locator ===
+
+--- Broad scan: all CSV/TSV files, no filename filter ---
+
+Total tabular files found: 13
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\brca1_structural_features.csv
+  Shape: (305, 4)
+  Columns: ['canonical_position', 'q_3', 'q_4', 'source_structure']
+  Column keyword hits: []
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_structural_features_test.csv
+  Shape: (5, 4)
+  Columns: ['canonical_position', 'q_3', 'q_4', 'source_structure']
+  Column keyword hits: []
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.csv
+  Shape: (8, 5)
+  Columns: ['function_class', 'scored_status', 'consequence_group', 'in_dbd_range', 'n_variants']
+  Column keyword hits: ['function_class', 'n_variants']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restriction_signcheck.csv
+  Shape: (4, 4)
+  Columns: ['label', 'n', 'mean_D_mu', 'median_D_mu']
+  Column keyword hits: ['label', 'mean_D_mu', 'median_D_mu']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_structural_features.csv
+  Shape: (196, 4)
+  Columns: ['canonical_position', 'q_3', 'q_4', 'source_structure']
+  Column keyword hits: []
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-a-1_scores.csv
+  Shape: (8274, 3)
+  Columns: ['accession', 'hgvs_pro', 'score']
+  Column keyword hits: ['hgvs_pro']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-b-1_scores.csv
+  Shape: (8274, 3)
+  Columns: ['accession', 'hgvs_pro', 'score']
+  Column keyword hits: ['hgvs_pro']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-c-1_scores.csv
+  Shape: (8274, 3)
+  Columns: ['accession', 'hgvs_pro', 'score']
+  Column keyword hits: ['hgvs_pro']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000097-0-2_scores.csv
+  Shape: (3893, 8)
+  Columns: ['accession', 'hgvs_nt', 'score', 'score_rep1', 'score_rep2', 'score_rna', 'score_rna_rep1', 'score_rna_rep2']
+  Column keyword hits: ['hgvs_nt']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_distance_scores_v1.csv
+  Shape: (28715, 7)
+  Columns: ['variant_id', 'gene', 'distance_score', 'n_missing_transitions', 'n_missing_transitions.1', 'policy_action', 'function_class']
+  Column keyword hits: ['variant_id', 'function_class']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): True
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_layer_features_v1.csv
+  Shape: (28715, 14)
+  Columns: ['variant_id', 'gene', 'condition', 'is_canonical_source', 'source_file', 'consequence', 'position', 'raw_score', 'q_1', 'q_2', 'q_3', 'q_4', 'function_class', 'n_missing_transitions']
+  Column keyword hits: ['variant_id', 'function_class']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): True
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\day28_diagnostic_summary.csv
+  Shape: (3, 4)
+  Columns: ['scenario', 'mean_q_magnitude', 'mean_ambiguity', 'D_mu']
+  Column keyword hits: ['D_mu']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\day28_missing_data_stress_test.csv
+  Shape: (2, 6)
+  Columns: ['variant', 'n_missing', 'full_D_mu', 'zero_fill', 'renormalize', 'undefined']
+  Column keyword hits: ['variant', 'full_D_mu']
+  CANDIDATE (>= 50 rows, >=2 keyword col hits): False
+
+
+=== Candidate summary ===
+2 candidate per-variant file(s) found:
+  C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_distance_scores_v1.csv
+  C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_layer_features_v1.csv
+
+--- Scripts referencing 'tp53_dbd_restriction_signcheck.csv' ---
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\locate.py
+  L8: 2. Find whichever .py script writes tp53_dbd_restriction_signcheck.csv --
+  L107: "tp53_dbd_restriction_signcheck.csv output, and is never saved "
+  L114: producer_lines = find_producer_script(REPO_DIR, "tp53_dbd_restriction_signcheck.csv")
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py
+  L78: tp53_dbd_restriction_signcheck.csv  -- group-level summary table
+  L102: OUTPUT_PATH = "tp53_dbd_restriction_signcheck.csv"

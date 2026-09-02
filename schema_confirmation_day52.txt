@@ -1,0 +1,5 @@
+Schema confirmation, Day 52, run at 2026-08-21T14:48:30.641931
+Source file: data/variant_layer_features_v2.csv (via REPO_ROOT=C:\Users\jamoo\Downloads\MUTATION TO MEANING)
+
+Columns: ['variant_id', 'gene', 'condition', 'is_canonical_source', 'source_file', 'consequence', 'position', 'raw_score', 'q_1', 'q_2', 'q_3', 'q_4', 'function_class', 'n_missing_transitions']
+Shape: (29316, 14)

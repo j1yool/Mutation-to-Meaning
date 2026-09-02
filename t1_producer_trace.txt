@@ -1,0 +1,60 @@
+=== FILES THAT WRITE ANY .csv (to_csv calls) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\aggregate_metric_calculator.py : line 133 : df[out_cols].to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py : line 23 : if ".to_csv(" in line:
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\compute_structural_features.py : line 159 : df.to_csv("brca1_structural_features.csv", index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\compute_structural_features_tp53.py : line 95 : df.to_csv("tp53_structural_features.csv", index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py : line 304 : full_df.to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py : line 321 : full_df.to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 192 : df.to_csv(out_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 212 : df.to_csv(out_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 399 : full_df.to_csv(out_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 458 : full_df[cols].to_csv(out_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_structural.py : line 190 : pd.DataFrame(records).to_csv(CSV_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_transition_decomposition.py : line 75 : df.to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.py : line 196 : full_breakdown.to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py : line 282 : pd.DataFrame(all_rows).to_csv(OUTPUT_PATH, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py : line 344 : pd.DataFrame(rows_lf).to_csv(lf_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py : line 345 : pd.DataFrame(rows_ds).to_csv(ds_path, index=False)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_transition_decomposition.py : line 202 : results_df.to_csv(output_path, index=False)
+
+=== ALL FILES CONTAINING 'q1' (any form: q1_, q1[, q1 =, etc) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py : line 26 : results.append("\n=== ALL FILES CONTAINING 'q1' (any form: q1_, q1[, q1 =, etc) ===")
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\diagnose_t1_stub.py : line 64 : search_terms = ["q_1", "q1", "transition_1", "t1_", "dna_rna", "compute_q1"]
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py : line 185 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py : line 239 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py : line 202 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py : line 256 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 315 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : line 353 : df["q_1"] = df["consequence"].apply(q1_splicing_heuristic)
+
+=== ALL FILES CONTAINING 'splicing' (case-insensitive) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py : 4 occurrence(s)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py : 3 occurrence(s)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py : 3 occurrence(s)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py : 3 occurrence(s)
+
+=== ALL .py FILES IN REPO (full inventory, in case something's outside expected names) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\aggregate_metric_calculator.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_t2_t3_polarity.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\compute_structural_features.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\compute_structural_features_tp53.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\diagnose_t1_stub.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\find_day34_sign_convention_script.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\find_imbalance_source.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\find_tp53_scored_variant_file.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\inspect_schema.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\locate.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\mavedb_dataset_fetch.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\reconcile_residue_range.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_structural.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_transition_decomposition.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_ground_truth_recheck.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_transition_decomposition.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\zero_fill_trace.py
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\mavedb_dataset_fetch.py

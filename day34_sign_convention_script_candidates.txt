@@ -1,0 +1,914 @@
+=== Day 34 Sign-Convention Script Locator ===
+
+Found 16 candidate file(s):
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\aggregate_metric_calculator.py
+  Filename keyword hit: False
+  Content keyword hits: ['sign_convention', 'd(mu)', 'deleterious', 'np.log', 'ln(1', 'O_max', 'o_max']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L7]
+    For transition i in {1,2,3,4}:
+        O_i = 1 + (O_max - 1) * q_i         O_max = 50 (provisional, [unvalidated])
+        s_i = ln(O_i)                        s_i = 0 when q_i = 0
+
+  [L8]
+        O_i = 1 + (O_max - 1) * q_i         O_max = 50 (provisional, [unvalidated])
+        s_i = ln(O_i)                        s_i = 0 when q_i = 0
+
+
+  [L10]
+
+    D(mu) = sum_{i=1..4} w_i * s_i,  w_i = 1  (equal-weight null model, Day 21-30)
+
+
+  [L18]
+    D(mu) measures cumulative PREDICTED DISRUPTION MAGNITUDE, not confidence.
+    - Clean, unambiguous LOF variants -> LONGEST D(mu) (near-maximal q_i at
+      T2-T4, compounding).
+
+  [L42]
+                                          # T3: Protein->Structure, T4: Structure->Function
+O_MAX = 50.0                             # provisional common ceiling, [unvalidated]
+WEIGHTS = {c: 1.0 for c in Q_COLS}       # equal-weight null model, per Section 2
+
+  [L46]
+
+def s_i(q, o_max=O_MAX):
+    """s_i = ln(1 + (O_max-1)*q).  q must be in [0,1]. NaN passes through."""
+
+  [L47]
+def s_i(q, o_max=O_MAX):
+    """s_i = ln(1 + (O_max-1)*q).  q must be in [0,1]. NaN passes through."""
+    if pd.isna(q):
+
+  [L48]
+    """s_i = ln(1 + (O_max-1)*q).  q must be in [0,1]. NaN passes through."""
+    if pd.isna(q):
+        return np.nan
+
+  [L49]
+    if pd.isna(q):
+        return np.nan
+    q = min(max(q, 0.0), 1.0)
+
+  [L51]
+    q = min(max(q, 0.0), 1.0)
+    o = 1 + (o_max - 1) * q
+    return np.log(o)
+
+  [L52]
+    o = 1 + (o_max - 1) * q
+    return np.log(o)
+
+
+  [L60]
+          but since w_i=1 for all, this is just the unweighted sum as specified).
+        - exactly 1 missing: renormalize -- rescale the sum of the 3 available s_i
+          up to what 4 equal-weighted terms would represent, i.e. multiply the
+
+  [L65]
+          because one transition is absent.
+        - 2+ missing: return NaN (flag_undefined), per policy. Zero-fill is
+          never used.
+
+  [L68]
+    """
+    s_vals = {c: s_i(row[c]) for c in Q_COLS}
+    n_missing = sum(pd.isna(v) for v in s_vals.values())
+
+  [L69]
+    s_vals = {c: s_i(row[c]) for c in Q_COLS}
+    n_missing = sum(pd.isna(v) for v in s_vals.values())
+
+
+  [L72]
+    if n_missing >= 2:
+        return np.nan, n_missing, "flag_undefined"
+
+
+  [L94]
+
+    sub = df[df["gene"] == gene].dropna(subset=["distance_score"])
+    if sub.empty:
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\compute_structural_features_tp53.py
+  Filename keyword hit: True
+  Content keyword hits: []
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L65]
+    if partner_coords.shape[0] == 0:
+        return {r: np.nan for r in ca_coords_dict}
+    for resnum, ca in ca_coords_dict.items():
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\find_day34_sign_convention_script.py
+  Filename keyword hit: True
+  Content keyword hits: ['sign_convention', 'mann-whitney', 'mannwhitneyu', 'ttest_ind', 'd_mu', 'd(mu)', 'pathogenic', 'deleterious', 'np.log', 'ln(1', 'O_max', 'o_max']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L27]
+    "sign_convention", "mann-whitney", "mannwhitneyu", "ttest_ind",
+    "d_mu", "d(mu)", "pathogenic", "deleterious", "np.log", "ln(1",
+    "O_max", "o_max",
+
+  [L28]
+    "d_mu", "d(mu)", "pathogenic", "deleterious", "np.log", "ln(1",
+    "O_max", "o_max",
+]
+
+  [L56]
+def extract_missing_value_handling_lines(filepath):
+    """Pull lines near NaN handling, fillna, or the s_i formula for manual review."""
+    try:
+
+  [L64]
+    flagged = []
+    trigger_terms = ["nan", "fillna", "isna", "isnull", "dropna", "np.log", "ln(1", "o_max", "q_i", "s_i"]
+    for i, line in enumerate(lines):
+
+  [L93]
+                if not snippets:
+                    report.append("    (no NaN-handling or s_i-formula lines detected -- may not be the right file)")
+                else:
+
+  [L102]
+        "For the most likely candidate above, open the file directly and read the\n"
+        "exact line(s) computing s_i = ln(1 + (O_max-1)*q_i). Confirm whether q_i is\n"
+        "read directly from a column that could contain NaN (-> propagates to s_i as\n"
+
+  [L103]
+        "exact line(s) computing s_i = ln(1 + (O_max-1)*q_i). Confirm whether q_i is\n"
+        "read directly from a column that could contain NaN (-> propagates to s_i as\n"
+        "NaN, correct per reweighting_protocol_v1.md's flag/renormalize rule), or\n"
+
+  [L104]
+        "read directly from a column that could contain NaN (-> propagates to s_i as\n"
+        "NaN, correct per reweighting_protocol_v1.md's flag/renormalize rule), or\n"
+        "whether it passes through a .fillna(0) / np.nan_to_num() / default-argument\n"
+
+  [L105]
+        "NaN, correct per reweighting_protocol_v1.md's flag/renormalize rule), or\n"
+        "whether it passes through a .fillna(0) / np.nan_to_num() / default-argument\n"
+        "step BEFORE the ln() call (-> silent zero-fill, a violation).\n"
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\find_tp53_scored_variant_file.py
+  Filename keyword hit: True
+  Content keyword hits: ['sign_convention', 'd_mu', 'd(mu)', 'pathogenic']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+    (no NaN-handling or s_i-formula lines detected -- may not be the right file)
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\inspect_schema.py
+  Filename keyword hit: False
+  Content keyword hits: ['deleterious', 'ln(1', 'O_max', 'o_max']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L7]
+size, function_class categories, and missing-data extent per column --
+all required to know before applying s_i = ln(1 + (O_max-1)*q_i) per
+transition and comparing deleterious vs. benign.
+
+  [L30]
+    lines.append("--- gene value counts ---")
+    lines.append(df["gene"].value_counts(dropna=False).to_string())
+    lines.append("")
+
+  [L34]
+    lines.append("--- function_class value counts (full dataset) ---")
+    lines.append(df["function_class"].value_counts(dropna=False).to_string())
+    lines.append("")
+
+  [L43]
+    lines.append("TP53 function_class value counts:")
+    lines.append(tp53_df["function_class"].value_counts(dropna=False).to_string())
+    lines.append("")
+
+  [L50]
+            lines.append(f"\n{col} value counts (TP53 subset):")
+            lines.append(tp53_df[col].value_counts(dropna=False).to_string())
+    lines.append("")
+
+  [L55]
+    for col in ["q_1", "q_2", "q_3", "q_4"]:
+        n_missing = tp53_df[col].isna().sum()
+        n_total = tp53_df.shape[0]
+
+  [L62]
+    lines.append("--- n_missing_transitions value counts (TP53 subset) ---")
+    lines.append(tp53_df["n_missing_transitions"].value_counts(dropna=False).sort_index().to_string())
+    lines.append("")
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py
+  Filename keyword hit: False
+  Content keyword hits: ['deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L29]
+       (16%) have real q_3/q_4. Variants outside residues 4-97 or 1649-1859
+       still get q_3=q_4=NaN -- correctly, since no structural data exists
+       for those positions. This is not a bug to fix; it is what "partial
+
+  [L33]
+    4. TP53 has ZERO structural coverage. No TP53 structure was uploaded.
+       q_3/q_4 remain NaN for every TP53 variant, full stop, until a TP53
+       structure (e.g. a DNA-binding-domain crystal structure) is provided.
+
+  [L98]
+def classify_snv_from_cds(cds_seq, nt_pos, ref_base, alt_base):
+    if cds_seq is None or nt_pos is None or pd.isna(nt_pos) or pd.isna(ref_base) or pd.isna(alt_base):
+        return None, None
+
+  [L111]
+        return None, None
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+
+  [L112]
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+    ref_aa = STANDARD_CODON_TABLE.get(ref_codon)
+
+  [L126]
+def parse_hgvs_nt_snv(hgvs_nt):
+    if pd.isna(hgvs_nt):
+        return None, None, None
+
+  [L135]
+def parse_hgvs_pro(hgvs):
+    if pd.isna(hgvs):
+        return None, None
+
+  [L151]
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+  [L162]
+        if position is None:
+            return np.nan
+        if position >= protein_length - escape_window:
+
+  [L166]
+        return 0.95
+    return np.nan
+
+
+  [L195]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L196]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+
+  [L218]
+        df["consequence"] = None
+        df["position"] = np.nan
+    else:
+
+  [L226]
+        df["position"] = classified.apply(lambda t: t[1])
+        n_unclassified = df["consequence"].isna().sum()
+        if n_unclassified:
+
+  [L249]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L250]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+
+  [L257]
+def assign_function_class(raw_score):
+    if pd.isna(raw_score):
+        return None
+
+  [L273]
+    else:
+        print(f"  [!] {BRCA1_STRUCTURAL_FEATURES_PATH} not found -- BRCA1 q_3/q_4 will be NaN.")
+
+
+  [L281]
+    else:
+        print(f"  [!] {TP53_STRUCTURAL_FEATURES_PATH} not found -- TP53 q_3/q_4 will be NaN.")
+
+
+  [L301]
+
+    n_missing = full_df[["q_1", "q_2", "q_3", "q_4"]].isna().sum(axis=1)
+    full_df["n_missing_transitions"] = n_missing
+
+  [L312]
+        for col in ["q_1", "q_2", "q_3", "q_4"]:
+            pct_missing = 100 * sub[col].isna().mean()
+            print(f"  {col} missing: {pct_missing:.1f}%")
+
+  [L315]
+        for n in (0, 1):
+            cnt = (sub[["q_1","q_2","q_3","q_4"]].isna().sum(axis=1) == n).sum()
+            print(f"  exactly {n} missing: {cnt}/{len(sub)} ({100*cnt/len(sub):.1f}%)")
+
+  [L317]
+            print(f"  exactly {n} missing: {cnt}/{len(sub)} ({100*cnt/len(sub):.1f}%)")
+        n_2plus = (sub[["q_1","q_2","q_3","q_4"]].isna().sum(axis=1) >= 2).sum()
+        print(f"  2+ missing (flag_undefined): {n_2plus}/{len(sub)} ({100*n_2plus/len(sub):.1f}%)")
+
+  [L326]
+          f"DELETERIOUS_Z={DELETERIOUS_Z}, BENIGN_Z={BENIGN_Z}:")
+    print(full_df[canon_mask].groupby("gene")["function_class"].value_counts(dropna=False))
+
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py
+  Filename keyword hit: False
+  Content keyword hits: ['deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L6]
+     (nutlin-3 + WT-p53 co-expression) to `68-b` (nutlin-3, null background)
+     per tp53_threshold_decision.md. Reason: `68-a` is a dominant-negative
+     interference assay with no published discrete LOF/WT-like cutoff;
+
+  [L46]
+       (16%) have real q_3/q_4. Variants outside residues 4-97 or 1649-1859
+       still get q_3=q_4=NaN -- correctly, since no structural data exists
+       for those positions. This is not a bug to fix; it is what "partial
+
+  [L50]
+    4. TP53 has ZERO structural coverage. No TP53 structure was uploaded.
+       q_3/q_4 remain NaN for every TP53 variant, full stop, until a TP53
+       structure (e.g. a DNA-binding-domain crystal structure) is provided.
+
+  [L115]
+def classify_snv_from_cds(cds_seq, nt_pos, ref_base, alt_base):
+    if cds_seq is None or nt_pos is None or pd.isna(nt_pos) or pd.isna(ref_base) or pd.isna(alt_base):
+        return None, None
+
+  [L128]
+        return None, None
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+
+  [L129]
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+    ref_aa = STANDARD_CODON_TABLE.get(ref_codon)
+
+  [L143]
+def parse_hgvs_nt_snv(hgvs_nt):
+    if pd.isna(hgvs_nt):
+        return None, None, None
+
+  [L152]
+def parse_hgvs_pro(hgvs):
+    if pd.isna(hgvs):
+        return None, None
+
+  [L168]
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+  [L179]
+        if position is None:
+            return np.nan
+        if position >= protein_length - escape_window:
+
+  [L183]
+        return 0.95
+    return np.nan
+
+
+  [L212]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L213]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+
+  [L235]
+        df["consequence"] = None
+        df["position"] = np.nan
+    else:
+
+  [L243]
+        df["position"] = classified.apply(lambda t: t[1])
+        n_unclassified = df["consequence"].isna().sum()
+        if n_unclassified:
+
+  [L266]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L267]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+
+  [L274]
+def assign_function_class(raw_score):
+    if pd.isna(raw_score):
+        return None
+
+  [L290]
+    else:
+        print(f"  [!] {BRCA1_STRUCTURAL_FEATURES_PATH} not found -- BRCA1 q_3/q_4 will be NaN.")
+
+
+  [L298]
+    else:
+        print(f"  [!] {TP53_STRUCTURAL_FEATURES_PATH} not found -- TP53 q_3/q_4 will be NaN.")
+
+
+  [L318]
+
+    n_missing = full_df[["q_1", "q_2", "q_3", "q_4"]].isna().sum(axis=1)
+    full_df["n_missing_transitions"] = n_missing
+
+  [L329]
+        for col in ["q_1", "q_2", "q_3", "q_4"]:
+            pct_missing = 100 * sub[col].isna().mean()
+            print(f"  {col} missing: {pct_missing:.1f}%")
+
+  [L332]
+        for n in (0, 1):
+            cnt = (sub[["q_1","q_2","q_3","q_4"]].isna().sum(axis=1) == n).sum()
+            print(f"  exactly {n} missing: {cnt}/{len(sub)} ({100*cnt/len(sub):.1f}%)")
+
+  [L334]
+            print(f"  exactly {n} missing: {cnt}/{len(sub)} ({100*cnt/len(sub):.1f}%)")
+        n_2plus = (sub[["q_1","q_2","q_3","q_4"]].isna().sum(axis=1) >= 2).sum()
+        print(f"  2+ missing (flag_undefined): {n_2plus}/{len(sub)} ({100*n_2plus/len(sub):.1f}%)")
+
+  [L343]
+          f"DELETERIOUS_Z={DELETERIOUS_Z}, BENIGN_Z={BENIGN_Z}:")
+    print(full_df[canon_mask].groupby("gene")["function_class"].value_counts(dropna=False))
+
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\locate.py
+  Filename keyword hit: False
+  Content keyword hits: ['sign_convention', 'd_mu', 'd(mu)', 'pathogenic', 'deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L7]
+   scored file -- something with >50 rows and column names suggesting
+   per-variant D(mu)/s_i values plus a label, needed for Block 5.
+2. Find whichever .py script writes tp53_dbd_restriction_signcheck.csv --
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\reconcile_residue_range.py
+  Filename keyword hit: False
+  Content keyword hits: ['sign_convention']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+    (no NaN-handling or s_i-formula lines detected -- may not be the right file)
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py
+  Filename keyword hit: False
+  Content keyword hits: ['sign_convention', 'd(mu)', 'deleterious', 'np.log', 'O_max', 'o_max']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L82]
+BENIGN_Z = 0.0          # PLACEHOLDER
+O_MAX = 50.0
+Q_COLS = ["q_1", "q_2", "q_3", "q_4"]
+
+  [L150]
+    if partner_coords.shape[0] == 0:
+        return {r: np.nan for r in ca_coords_dict}
+    for resnum, ca in ca_coords_dict.items():
+
+  [L232]
+def classify_snv_from_cds(cds_seq, nt_pos, ref_base, alt_base):
+    if cds_seq is None or nt_pos is None or pd.isna(nt_pos) or pd.isna(ref_base) or pd.isna(alt_base):
+        return None, None
+
+  [L245]
+        return None, None
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+
+  [L246]
+    pos_in_codon = idx0 - codon_start
+    alt_codon = ref_codon[:pos_in_codon] + alt_base + ref_codon[pos_in_codon + 1:]
+    ref_aa = STANDARD_CODON_TABLE.get(ref_codon)
+
+  [L260]
+def parse_hgvs_nt_snv(hgvs_nt):
+    if pd.isna(hgvs_nt):
+        return None, None, None
+
+  [L269]
+def parse_hgvs_pro(hgvs):
+    if pd.isna(hgvs):
+        return None, None
+
+  [L284]
+def q1_splicing_heuristic(consequence):
+    return np.nan if consequence is None else 0.05
+
+
+  [L294]
+        if position is None:
+            return np.nan
+        return 0.30 if position >= protein_length - escape_window else 0.95
+
+  [L296]
+        return 0.30 if position >= protein_length - escape_window else 0.95
+    return np.nan
+
+
+  [L321]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L322]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+    return df[["variant_id", "gene", "condition", "is_canonical_source", "source_file",
+
+  [L342]
+    df["position"] = classified.apply(lambda t: t[1])
+    n_unclassified = df["consequence"].isna().sum()
+    if n_unclassified:
+
+  [L359]
+    else:
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+
+  [L360]
+        df["q_3"] = np.nan
+        df["q_4"] = np.nan
+    return df[["variant_id", "gene", "condition", "is_canonical_source", "source_file",
+
+  [L366]
+def assign_function_class(raw_score):
+    if pd.isna(raw_score):
+        return None
+
+  [L396]
+    full_df.loc[canon_mask, "function_class"] = full_df.loc[canon_mask, "raw_score"].apply(assign_function_class)
+    full_df["n_missing_transitions"] = full_df[Q_COLS].isna().sum(axis=1)
+
+
+  [L414]
+
+def s_i(q, o_max=O_MAX):
+    if pd.isna(q):
+
+  [L415]
+def s_i(q, o_max=O_MAX):
+    if pd.isna(q):
+        return np.nan
+
+  [L416]
+    if pd.isna(q):
+        return np.nan
+    q = min(max(q, 0.0), 1.0)
+
+  [L418]
+    q = min(max(q, 0.0), 1.0)
+    return np.log(1 + (o_max - 1) * q)
+
+
+  [L422]
+def aggregate_distance(row):
+    s_vals = {c: s_i(row[c]) for c in Q_COLS}
+    n_missing = sum(pd.isna(v) for v in s_vals.values())
+
+  [L423]
+    s_vals = {c: s_i(row[c]) for c in Q_COLS}
+    n_missing = sum(pd.isna(v) for v in s_vals.values())
+    if n_missing >= 2:
+
+  [L425]
+    if n_missing >= 2:
+        return np.nan, n_missing, "flag_undefined"
+    available = {c: v for c, v in s_vals.items() if pd.notna(v)}
+
+  [L436]
+          f"Prediction: deleterious -> LONGER D(mu), benign -> SHORTER D(mu)\n{'='*70}")
+    sub = df[df["gene"] == gene].dropna(subset=["distance_score"])
+    if sub.empty:
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_structural.py
+  Filename keyword hit: True
+  Content keyword hits: []
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L90]
+    if partner_coords.shape[0] == 0:
+        return {r: np.nan for r in ca_coords_dict}
+    for resnum, ca in ca_coords_dict.items():
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_test_tp53_transition_decomposition.py
+  Filename keyword hit: True
+  Content keyword hits: ['deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L21]
+      running a meaningless test on it,
+  (c) handle q_3/q_4 missingness by dropping NaNs per-transition, not
+      zero-filling.
+
+  [L54]
+                "position": pos,
+                "raw_score": np.nan,
+                "q_1": 0.05,  # CONSTANT -- matches real data exactly
+
+  [L57]
+                "q_2": float(np.clip(rng.normal(q2_mean, 0.15), 0.02, 0.95)),
+                "q_3": float(rng.uniform(0, 1)) if has_struct else np.nan,
+                "q_4": float(rng.uniform(0, 1)) if has_struct else np.nan,
+
+  [L58]
+                "q_3": float(rng.uniform(0, 1)) if has_struct else np.nan,
+                "q_4": float(rng.uniform(0, 1)) if has_struct else np.nan,
+                "function_class": fclass,
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.py
+  Filename keyword hit: True
+  Content keyword hits: ['sign_convention', 'd(mu)', 'deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L124]
+
+    unmatched = merged["policy_action"].isna().sum()
+    if unmatched:
+
+  [L174]
+    canon["scored_status"] = scored_mask.map({True: "scored", False: "unscored"})
+    canon["scored_status"] = canon["scored_status"].fillna("no_distance_record")
+
+
+  [L184]
+    print(f"Excluded {excluded} canonical rows outside {{deleterious, benign}} "
+          f"(intermediate / NaN function_class) -- not part of the sign-convention comparison.")
+
+
+  [L190]
+            ["function_class", "scored_status", "consequence_group", "in_dbd_range"],
+            dropna=False,
+        )
+
+  [L205]
+        scored = (fc_df["scored_status"] == "scored").sum()
+        pct = 100 * scored / total if total else float("nan")
+        print(f"  {fc:12s}: {scored:5d} / {total:5d} scored ({pct:.1f}%)")
+
+  [L215]
+        scored = (fc_df["scored_status"] == "scored").sum()
+        pct = 100 * scored / total if total else float("nan")
+        print(f"  {fc:12s}: {scored:5d} / {total:5d} scored ({pct:.1f}%)")
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restricted_signcheck.py
+  Filename keyword hit: True
+  Content keyword hits: ['mann-whitney', 'mannwhitneyu', 'd_mu', 'd(mu)', 'deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L175]
+    if n == 0:
+        return {"label": label, "n": 0, "mean_D_mu": np.nan, "median_D_mu": np.nan}
+    return {
+
+  [L186]
+    """delet_vals / benign_vals are already-selected D_mu Series (may
+    contain NaN, which mannwhitneyu / mean handle differently by design
+    depending on the caller -- see main())."""
+
+  [L195]
+
+    d_clean = delet_vals.dropna()
+    b_clean = benign_vals.dropna()
+
+  [L196]
+    d_clean = delet_vals.dropna()
+    b_clean = benign_vals.dropna()
+    if len(d_clean) >= 3 and len(b_clean) >= 3:
+
+  [L200]
+    else:
+        stat, p = np.nan, np.nan
+
+
+  [L203]
+    correct_direction = (
+        not np.isnan(rows[0]["mean_D_mu"]) and not np.isnan(rows[1]["mean_D_mu"])
+        and rows[0]["mean_D_mu"] > rows[1]["mean_D_mu"]
+
+  [L233]
+    rows_a, stat_a, p_a, dir_a = run_comparison(
+        delet_scored.dropna(), benign_scored.dropna(),
+        "A: POLICY-CORRECT (missing dropped, per locked policy)"
+
+  [L239]
+    # --- Comparison B: ZERO-FILL CONTRAST -- diagnostic only, violates policy ---
+    delet_zerofilled = delet_scored.fillna(0.0)
+    benign_zerofilled = benign_scored.fillna(0.0)
+
+  [L240]
+    delet_zerofilled = delet_scored.fillna(0.0)
+    benign_zerofilled = benign_scored.fillna(0.0)
+    print("\n[Comparison B below deliberately violates the locked missing-data")
+
+  [L263]
+        print("Next step: audit Day 34's original sign-convention check script")
+        print("directly for how it handled unscored/NaN D(mu) values.")
+    elif dir_a and dir_b:
+
+  [L325]
+                "consequence": "missense", "position": pos,
+                "q_3": np.nan, "q_4": np.nan,
+                "function_class": fclass,
+
+  [L330]
+                "variant_id": f"v{vid}", "gene": "TP53", "policy_action": "flag_undefined",
+                "D_mu": np.nan,
+            })
+
+  [L333]
+
+    # Deliberately built so the POLICY-CORRECT (drop-NaN) comparison shows
+    # real, correct separation (deleterious scored-mean=3.0 > benign
+
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_ground_truth_recheck.py
+  Filename keyword hit: True
+  Content keyword hits: ['deleterious']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L21]
+def parse_hgvs_pro(hgvs):
+    if pd.isna(hgvs):
+        return None, None
+
+  [L36]
+def assign_function_class(raw_score):
+    if pd.isna(raw_score):
+        return None
+
+  [L47]
+    df = pd.read_csv(path)
+    df["score"] = pd.to_numeric(df["score"], errors="coerce")  # "NA" strings -> NaN
+    parsed = df["hgvs_pro"].apply(parse_hgvs_pro)
+
+  [L55]
+    print(f"Total rows: {len(df)}")
+    print(f"Rows with NA/missing score: {df['score'].isna().sum()}")
+    print(f"Score summary (non-NaN): n={df['score'].notna().sum()}, "
+
+  [L56]
+    print(f"Rows with NA/missing score: {df['score'].isna().sum()}")
+    print(f"Score summary (non-NaN): n={df['score'].notna().sum()}, "
+          f"mean={df['score'].mean():.4f}, std={df['score'].std():.4f}, "
+
+  [L61]
+          f"DELETERIOUS_Z={DELETERIOUS_Z}, BENIGN_Z={BENIGN_Z}):")
+    print(df["function_class"].value_counts(dropna=False))
+    print("\nfunction_class counts (missense only):")
+
+  [L63]
+    print("\nfunction_class counts (missense only):")
+    print(df[df["consequence"] == "missense"]["function_class"].value_counts(dropna=False))
+    print("\nconsequence counts:")
+
+  [L65]
+    print("\nconsequence counts:")
+    print(df["consequence"].value_counts(dropna=False))
+    return df
+
+  [L76]
+print(f"68-a: deleterious={a_counts.get('deleterious',0)}  benign={a_counts.get('benign',0)}  "
+      f"intermediate={a_counts.get('intermediate',0)}  missing={df_a['function_class'].isna().sum()}")
+print(f"68-b: deleterious={b_counts.get('deleterious',0)}  benign={b_counts.get('benign',0)}  "
+
+  [L78]
+print(f"68-b: deleterious={b_counts.get('deleterious',0)}  benign={b_counts.get('benign',0)}  "
+      f"intermediate={b_counts.get('intermediate',0)}  missing={df_b['function_class'].isna().sum()}")
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_transition_decomposition.py
+  Filename keyword hit: True
+  Content keyword hits: ['mann-whitney', 'mannwhitneyu', 'd(mu)', 'deleterious', 'np.log', 'ln(1', 'O_max', 'o_max']
+  --- Missing-value / formula-adjacent lines (manual review required) ---
+  [L13]
+
+Locked formula (do not re-derive): s_i = ln(1 + (O_max - 1) * q_i), O_max = 50.
+
+
+  [L29]
+    function_class in {"deleterious", "benign"}   (excludes "intermediate"
+                                                     and NaN/unscored rows)
+
+
+  [L31]
+
+Per-transition handling of missing q_i:
+    Each transition is tested on its OWN non-missing subset -- i.e. a
+
+  [L39]
+Degenerate-column handling:
+    If a transition's q_i is constant (zero variance) across the tested
+    population -- as q_1 is confirmed to be (0.05 for all 24,822 TP53
+
+  [L73]
+
+O_MAX = 50  # locked constant, reweighting_protocol_v1.md / layers_v1.md
+MIN_N_PER_GROUP = 3  # below this, a U-test is not meaningful; flag instead
+
+  [L78]
+def s_transform(q):
+    """Locked formula: s_i = ln(1 + (O_max - 1) * q_i). Vectorized, NaN-safe."""
+    return np.log1p((O_MAX - 1) * q)
+
+  [L79]
+    """Locked formula: s_i = ln(1 + (O_max - 1) * q_i). Vectorized, NaN-safe."""
+    return np.log1p((O_MAX - 1) * q)
+
+
+  [L89]
+    """
+    sub = df[["function_class", q_col]].dropna(subset=[q_col]).copy()
+    sub["s_val"] = s_transform(sub[q_col])
+
+  [L96]
+    n_del, n_ben = len(delet), len(benign)
+    mean_del = delet.mean() if n_del > 0 else np.nan
+    mean_ben = benign.mean() if n_ben > 0 else np.nan
+
+  [L97]
+    mean_del = delet.mean() if n_del > 0 else np.nan
+    mean_ben = benign.mean() if n_ben > 0 else np.nan
+
+
+  [L99]
+
+    # Degenerate check: is the RAW q_i (not just s_val) constant across
+    # the tested population? A constant q_i implies a constant s_val
+
+  [L100]
+    # Degenerate check: is the RAW q_i (not just s_val) constant across
+    # the tested population? A constant q_i implies a constant s_val
+    # (monotonic transform), so checking q_i directly is sufficient and
+
+  [L101]
+    # the tested population? A constant q_i implies a constant s_val
+    # (monotonic transform), so checking q_i directly is sufficient and
+    # avoids any floating-point near-equality ambiguity from the log1p step.
+
+  [L104]
+    combined_q = pd.concat([
+        df.loc[df["function_class"] == "deleterious", q_col].dropna(),
+        df.loc[df["function_class"] == "benign", q_col].dropna(),
+
+  [L105]
+        df.loc[df["function_class"] == "deleterious", q_col].dropna(),
+        df.loc[df["function_class"] == "benign", q_col].dropna(),
+    ])
+
+  [L107]
+    ])
+    is_constant = combined_q.nunique(dropna=True) <= 1
+
+
+  [L117]
+            "mean_benign": mean_ben,
+            "U_statistic": np.nan,
+            "p_value": np.nan,
+
+  [L118]
+            "U_statistic": np.nan,
+            "p_value": np.nan,
+            "correct_direction": None,
+
+  [L121]
+            "status": "DEGENERATE_CONSTANT",
+            "note": f"q_i constant at {combined_q.iloc[0] if len(combined_q) else 'N/A'} "
+                    f"across entire tested population -- no test run, no information available.",
+
+  [L133]
+            "mean_benign": mean_ben,
+            "U_statistic": np.nan,
+            "p_value": np.nan,
+
+  [L134]
+            "U_statistic": np.nan,
+            "p_value": np.nan,
+            "correct_direction": None,
+
+
+=== NEXT STEP (manual, do not automate the verdict) ===
+For the most likely candidate above, open the file directly and read the
+exact line(s) computing s_i = ln(1 + (O_max-1)*q_i). Confirm whether q_i is
+read directly from a column that could contain NaN (-> propagates to s_i as
+NaN, correct per reweighting_protocol_v1.md's flag/renormalize rule), or
+whether it passes through a .fillna(0) / np.nan_to_num() / default-argument
+step BEFORE the ln() call (-> silent zero-fill, a violation).
+Write the verdict to zero_fill_audit_v1.md once confirmed by eye -- this
+script surfaces candidates and context lines, it does not replace reading
+the actual logic.

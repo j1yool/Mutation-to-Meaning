@@ -1,0 +1,26 @@
+Searching under: C:\Users\jamoo\Downloads\MUTATION TO MEANING
+
+=== TARGET FILE RESOLUTION ===
+NOT FOUND: tp53_dmu_scored.csv
+FOUND: variant_layer_features_v1.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_layer_features_v1.csv (3695.8 KB)
+FOUND: variant_distance_scores_v1.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_distance_scores_v1.csv (1784.0 KB)
+
+=== ALL CSV FILES IN REPO (for reference) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\brca1_structural_features.csv (14.6 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\day28_diagnostic_summary.csv (0.2 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\day28_missing_data_stress_test.csv (0.3 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_structural_features_test.csv (0.2 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\synthetic_variant_layer_features_transition_test.csv (32.6 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.csv (0.4 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restriction_signcheck.csv (0.5 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_structural_features.csv (8.2 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_transition_decomposition_results.csv (0.6 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-a-1_scores.csv (493.9 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-b-1_scores.csv (493.5 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000068-c-1_scores.csv (491.8 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\urn_mavedb_00000097-0-2_scores.csv (572.9 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_distance_scores_v1.csv (1784.0 KB)
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\variant_layer_features_v1.csv (3695.8 KB)
+
+=== CURRENT WORKING DIRECTORY (relevant if any script uses relative paths) ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING

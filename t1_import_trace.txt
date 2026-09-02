@@ -1,0 +1,34 @@
+=== FILE LOCATIONS ===
+layer_feature_extraction.py: C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction.py
+layer_feature_extraction2.py: C:\Users\jamoo\Downloads\MUTATION TO MEANING\layer_feature_extraction2.py
+run_pipeline.py: C:\Users\jamoo\Downloads\MUTATION TO MEANING\run_pipeline.py
+
+=== IMPORT STATEMENTS IN run_pipeline.py ===
+No matching import lines found — check for indirect/aliased imports manually.
+
+=== q1_splicing_heuristic() SOURCE COMPARISON ===
+
+--- layer_feature_extraction.py ---
+def q1_splicing_heuristic(consequence):
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+
+
+--- layer_feature_extraction2.py ---
+def q1_splicing_heuristic(consequence):
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+
+
+--- run_pipeline.py ---
+def q1_splicing_heuristic(consequence):
+    return np.nan if consequence is None else 0.05
+
+
+
+=== IDENTITY CHECK ===
+WARNING: 2 distinct implementations found — copies are NOT identical. Review each before patching.

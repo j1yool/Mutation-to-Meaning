@@ -1,0 +1,13 @@
+group,n,metric,value
+scoreable,317.0,,
+scoreable,,consequence_frac[missense],1.0
+scoreable,,position_range,94-288
+structurally_blocked,277.0,,
+structurally_blocked,,consequence_frac[missense],0.986
+structurally_blocked,,consequence_frac[synonymous],0.011
+structurally_blocked,,consequence_frac[nonsense],0.004
+structurally_blocked,,position_range,1-394
+t2proxy_blocked_only,7.0,,
+t2proxy_blocked_only,,consequence_frac[synonymous],0.857
+t2proxy_blocked_only,,consequence_frac[missense],0.143
+t2proxy_blocked_only,,position_range,97-265

@@ -1,0 +1,18 @@
+=== ALL CALL SITES OF q1_splicing_heuristic( ===
+C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py : line 18 : results.append("=== ALL CALL SITES OF q1_splicing_heuristic( ===")
+
+=== run_pipeline.py IMPORT STATEMENTS (ALL, not just layer_feature_extraction) ===
+import os
+import re
+import sys
+import argparse
+import warnings
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from Bio.PDB.MMCIFParser import MMCIFParser
+from Bio.PDB.MMCIFParser import MMCIFParser
+
+=== WHICH SCRIPT PRODUCES tp53_dmu_scored.csv ===
+References tp53_dmu_scored.csv: C:\Users\jamoo\Downloads\MUTATION TO MEANING\check_pipeline_imports.py
+References tp53_dmu_scored.csv: C:\Users\jamoo\Downloads\MUTATION TO MEANING\zero_fill_trace.py

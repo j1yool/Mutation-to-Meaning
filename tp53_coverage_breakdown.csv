@@ -1,0 +1,9 @@
+function_class,scored_status,consequence_group,in_dbd_range,n_variants
+benign,scored,missense,True,2575
+benign,scored,nonsense_other,True,252
+benign,unscored,missense,False,1029
+benign,unscored,nonsense_other,False,187
+deleterious,scored,missense,True,161
+deleterious,scored,nonsense_other,True,5
+deleterious,unscored,missense,False,919
+deleterious,unscored,nonsense_other,False,42

@@ -1,0 +1,66 @@
+======================================================================
+STEP 1: Load tp53_transition_decomposition_results.csv
+======================================================================
+Rows: 4
+Columns: ['transition', 'q_column', 'n_deleterious', 'n_benign', 'mean_deleterious', 'mean_benign', 'U_statistic', 'p_value', 'correct_direction', 'status', 'note']
+WARNING: 'function_class' column not found — check exact column name (e.g. 'label', 'pathogenicity_class') and adjust script.
+
+======================================================================
+STEP 2: Locate raw MaveDB TP53 arm files
+======================================================================
+Files matching 'mavedb_00000068': ['urn_mavedb_00000068-a-1_scores.csv', 'urn_mavedb_00000068-b-1_scores.csv', 'urn_mavedb_00000068-c-1_scores.csv']
+
+======================================================================
+STEP 3: Test per-arm sign hypothesis from Giacomelli extraction
+======================================================================
+Hypothesis (per sign_convention_extraction doc, arm mapping UNCONFIRMED on mavedb.org — treat conditionally):
+  -a (WT+nutlin3):   high score = damaging (dominant-negative)
+  -b (NULL+nutlin3): high score = damaging (loss-of-function)
+  -c (NULL+etoposide): high score = benign (protective/WT-like)
+
+If q_2/q_3 currently treat all three arms with the SAME sign (e.g. 'high score = benign' uniformly, matching naive/Kato-style intuition), then -a and -b contributions would be inverted while -c would be correctly oriented. This would produce exactly the backward group-mean pattern seen in Step 1.
+
+--- urn_mavedb_00000068-a-1_scores.csv (arm: WT+nutlin3 (high=damaging)) ---
+  Score column used: score
+  count    8258.000000
+mean        0.000092
+std         0.999704
+min        -4.367651
+25%        -0.682614
+50%        -0.086545
+75%         0.572170
+max         2.844018
+Name: score, dtype: float64
+
+--- urn_mavedb_00000068-b-1_scores.csv (arm: NULL+nutlin3 (high=damaging)) ---
+  Score column used: score
+  count    8258.000000
+mean       -0.000154
+std         0.999928
+min        -5.393540
+25%        -0.582765
+50%        -0.027365
+75%         0.729888
+max         2.799002
+Name: score, dtype: float64
+
+--- urn_mavedb_00000068-c-1_scores.csv (arm: NULL+etoposide (high=benign)) ---
+  Score column used: score
+  count    8258.000000
+mean        0.000130
+std         0.999914
+min        -3.943922
+25%        -0.614566
+50%         0.322942
+75%         0.711181
+max         2.533067
+Name: score, dtype: float64
+
+======================================================================
+STEP 4: Verdict scaffold — complete by hand in sign_convention_audit_v1.md
+======================================================================
+[ ] q_2/q_3 code applies a single uniform sign across all three MaveDB arms (-a/-b/-c) rather than per-arm correction -> CONFIRMED CAUSE
+[ ] q_2/q_3 code already applies per-arm correction correctly -> backward result has a DIFFERENT cause, remains open for Day 39
+[ ] Raw per-arm files unavailable / arm identity unconfirmed -> cannot confirm cause today, carries forward
+
+REMINDER: the -a/-b/-c arm-letter mapping itself is UNRESOLVED per the extraction doc (sourced from a third-party keyword mirror, not mavedb.org directly). Any verdict here is conditional on that mapping until confirmed on the actual MaveDB score-set pages.

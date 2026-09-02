@@ -1,0 +1,5 @@
+label,n,mean_D_mu,median_D_mu
+"A: POLICY-CORRECT (missing dropped, per locked policy) -- deleterious",166,6.208163738039024,5.952028798336199
+"A: POLICY-CORRECT (missing dropped, per locked policy) -- benign",2827,6.2475148939124505,5.895033317286835
+B: ZERO-FILL CONTRAST (diagnostic only -- policy-violating) -- deleterious,1127,0.9144234077324559,0.0
+B: ZERO-FILL CONTRAST (diagnostic only -- policy-violating) -- benign,4043,4.368470097722112,5.424443005712743

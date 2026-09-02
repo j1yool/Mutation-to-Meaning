@@ -1,0 +1,63 @@
+2026-08-27 19:38:48,107 | INFO | ============================================================
+2026-08-27 19:38:48,108 | INFO | SELF-TEST: filter_tsv_gz
+2026-08-27 19:38:48,108 | INFO | ============================================================
+2026-08-27 19:38:48,117 | INFO | Self-test: PASS (3/3 P04637 rows correctly filtered from 5-row synthetic fixture, header preserved, non-matches excluded)
+2026-08-27 19:38:48,119 | INFO | ============================================================
+2026-08-27 19:38:48,125 | INFO | Auto-discovered input file -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\AlphaMissense_aa_substitutions.tsv.gz
+2026-08-27 19:38:48,127 | INFO | Filtering C:\Users\jamoo\Downloads\MUTATION TO MEANING\AlphaMissense_aa_substitutions.tsv.gz -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\alphamissense_tp53_predictions.tsv (uniprot_id == P04637)
+2026-08-27 19:38:48,127 | INFO | This is a ~200M-row genome-wide file -- expect several minutes. Progress logs every 5M rows scanned.
+2026-08-27 19:43:13,150 | INFO | ============================================================
+2026-08-27 19:43:13,152 | INFO | SELF-TEST: filter_tsv_gz
+2026-08-27 19:43:13,153 | INFO | ============================================================
+2026-08-27 19:43:13,170 | INFO | Skipped 2 leading comment line(s) before header.
+2026-08-27 19:43:13,175 | INFO | Self-test: PASS (3/3 P04637 rows correctly filtered from 5-row synthetic fixture WITH leading comment lines matching the real file's structure, header preserved, non-matches excluded)
+2026-08-27 19:43:13,175 | INFO | ============================================================
+2026-08-27 19:43:13,187 | INFO | Auto-discovered input file -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\AlphaMissense_aa_substitutions.tsv.gz
+2026-08-27 19:43:13,188 | INFO | Filtering C:\Users\jamoo\Downloads\MUTATION TO MEANING\AlphaMissense_aa_substitutions.tsv.gz -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\alphamissense_tp53_predictions.tsv (uniprot_id == P04637)
+2026-08-27 19:43:13,190 | INFO | This is a ~200M-row genome-wide file -- expect several minutes. Progress logs every 5M rows scanned.
+2026-08-27 19:43:13,192 | INFO | Skipped 3 leading comment line(s) before header.
+2026-08-27 19:43:22,246 | INFO |   scanned 5,000,000 rows (9s elapsed, 552,528 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:43:29,424 | INFO |   scanned 10,000,000 rows (16s elapsed, 616,208 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:43:36,254 | INFO |   scanned 15,000,000 rows (23s elapsed, 650,526 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:43:42,765 | INFO |   scanned 20,000,000 rows (30s elapsed, 676,364 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:43:49,238 | INFO |   scanned 25,000,000 rows (36s elapsed, 693,620 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:43:55,391 | INFO |   scanned 30,000,000 rows (42s elapsed, 710,979 rows/sec) -- 0 P04637 matches so far
+2026-08-27 19:44:01,575 | INFO |   scanned 35,000,000 rows (48s elapsed, 723,442 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:07,773 | INFO |   scanned 40,000,000 rows (55s elapsed, 732,909 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:13,976 | INFO |   scanned 45,000,000 rows (61s elapsed, 740,374 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:20,152 | INFO |   scanned 50,000,000 rows (67s elapsed, 746,751 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:26,320 | INFO |   scanned 55,000,000 rows (73s elapsed, 752,138 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:32,580 | INFO |   scanned 60,000,000 rows (79s elapsed, 755,811 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:38,819 | INFO |   scanned 65,000,000 rows (86s elapsed, 759,148 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:44,977 | INFO |   scanned 70,000,000 rows (92s elapsed, 762,679 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:51,140 | INFO |   scanned 75,000,000 rows (98s elapsed, 765,743 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:44:57,334 | INFO |   scanned 80,000,000 rows (104s elapsed, 768,207 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:03,567 | INFO |   scanned 85,000,000 rows (110s elapsed, 770,128 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:10,257 | INFO |   scanned 90,000,000 rows (117s elapsed, 768,827 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:16,954 | INFO |   scanned 95,000,000 rows (124s elapsed, 767,621 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:23,228 | INFO |   scanned 100,000,000 rows (130s elapsed, 769,040 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:29,586 | INFO |   scanned 105,000,000 rows (136s elapsed, 769,847 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:35,708 | INFO |   scanned 110,000,000 rows (143s elapsed, 771,866 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:41,881 | INFO |   scanned 115,000,000 rows (149s elapsed, 773,443 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:48,265 | INFO |   scanned 120,000,000 rows (155s elapsed, 773,845 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:45:54,530 | INFO |   scanned 125,000,000 rows (161s elapsed, 774,786 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:00,661 | INFO |   scanned 130,000,000 rows (167s elapsed, 776,278 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:06,816 | INFO |   scanned 135,000,000 rows (174s elapsed, 777,557 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:12,949 | INFO |   scanned 140,000,000 rows (180s elapsed, 778,843 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:19,088 | INFO |   scanned 145,000,000 rows (186s elapsed, 780,022 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:25,294 | INFO |   scanned 150,000,000 rows (192s elapsed, 780,850 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:31,496 | INFO |   scanned 155,000,000 rows (198s elapsed, 781,644 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:37,667 | INFO |   scanned 160,000,000 rows (204s elapsed, 782,504 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:43,846 | INFO |   scanned 165,000,000 rows (211s elapsed, 783,289 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:50,030 | INFO |   scanned 170,000,000 rows (217s elapsed, 784,008 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:46:56,219 | INFO |   scanned 175,000,000 rows (223s elapsed, 784,672 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:02,454 | INFO |   scanned 180,000,000 rows (229s elapsed, 785,140 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:08,674 | INFO |   scanned 185,000,000 rows (235s elapsed, 785,634 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:14,905 | INFO |   scanned 190,000,000 rows (242s elapsed, 786,070 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:21,063 | INFO |   scanned 195,000,000 rows (248s elapsed, 786,711 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:27,210 | INFO |   scanned 200,000,000 rows (254s elapsed, 787,357 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:33,362 | INFO |   scanned 205,000,000 rows (260s elapsed, 787,956 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:39,515 | INFO |   scanned 210,000,000 rows (266s elapsed, 788,525 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:45,662 | INFO |   scanned 215,000,000 rows (272s elapsed, 789,089 rows/sec) -- 7467 P04637 matches so far
+2026-08-27 19:47:47,184 | INFO | DONE in 274s. Scanned 216,175,351 total rows, matched 7,467 rows for uniprot_id == P04637.
+2026-08-27 19:47:47,185 | INFO | Output written to C:\Users\jamoo\Downloads\MUTATION TO MEANING\alphamissense_tp53_predictions.tsv

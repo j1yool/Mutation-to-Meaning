@@ -1,0 +1,80 @@
+======================================================================
+STEP 1: Confirm q_1 constant in results CSV
+======================================================================
+ERROR: 'q_1' column not found. Columns present: ['transition', 'q_column', 'n_deleterious', 'n_benign', 'mean_deleterious', 'mean_benign', 'U_statistic', 'p_value', 'correct_direction', 'status', 'note']
+
+======================================================================
+STEP 2: Search for candidate q_1 / T1 computation functions
+======================================================================
+Scanned 20 .py files under 'code' (or cwd fallback).
+Candidate files matching search terms: ['aggregate_metric_calculator.py', 'diagnose_t1_stub.py', 'inspect_schema.py', 'layer_feature_extraction.py', 'layer_feature_extraction2.py', 'run_pipeline.py', 'synthetic_test_tp53_transition_decomposition.py', 'tp53_transition_decomposition.py']
+
+======================================================================
+STEP 3: Extract function definitions from candidate files
+======================================================================
+
+--- aggregate_metric_calculator.py ---
+
+--- diagnose_t1_stub.py ---
+
+--- inspect_schema.py ---
+
+--- layer_feature_extraction.py ---
+[Lines 149-154]
+def q1_splicing_heuristic(consequence):
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+
+
+>>> FLAG: literal 0.05 found in this function (line range above). Likely a hardcoded default/fallback.
+
+--- layer_feature_extraction2.py ---
+[Lines 166-171]
+def q1_splicing_heuristic(consequence):
+    if consequence is None:
+        return np.nan
+    return 0.05  # flat baseline placeholder -- see earlier version notes
+
+
+
+>>> FLAG: literal 0.05 found in this function (line range above). Likely a hardcoded default/fallback.
+
+--- run_pipeline.py ---
+[Lines 283-286]
+def q1_splicing_heuristic(consequence):
+    return np.nan if consequence is None else 0.05
+
+
+
+>>> FLAG: literal 0.05 found in this function (line range above). Likely a hardcoded default/fallback.
+
+--- synthetic_test_tp53_transition_decomposition.py ---
+
+--- tp53_transition_decomposition.py ---
+
+======================================================================
+STEP 4: Check TP53 feature table for q_1's upstream inputs
+======================================================================
+Candidate TP53 feature files found: ['tp53_coverage_breakdown.csv', 'tp53_dbd_restriction_signcheck.csv', 'tp53_structural_features.csv', 'tp53_transition_decomposition_results.csv']
+
+tp53_coverage_breakdown.csv: columns matching RNA/splice keywords: []
+
+tp53_dbd_restriction_signcheck.csv: columns matching RNA/splice keywords: []
+
+tp53_structural_features.csv: columns matching RNA/splice keywords: []
+
+tp53_transition_decomposition_results.csv: columns matching RNA/splice keywords: []
+
+======================================================================
+STEP 5: Preliminary verdict (fill in manually after reading above)
+======================================================================
+[ ] Hardcoded default/fallback literal (0.05) found — cite file + line
+[ ] Upstream RNA/splice feature column missing or all-null for TP53
+[ ] Function called on wrong dataframe (e.g. BRCA1 features passed in)
+[ ] Other — describe
+
+Do NOT fix in this script. Write the confirmed mechanism into
+t1_stub_diagnosis.txt by hand after reviewing the output above,
+then carry it forward as the Day 39 fix ticket.

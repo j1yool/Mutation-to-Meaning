@@ -1,0 +1,7 @@
+function_class,n_missing,n_total,missingness_rate,block,feature,feature_nunique,n_missing_group,n_observed_group,median_missing_group,median_observed_group,u_stat,p_value,note
+benign,3297.0,5377.0,0.6131671936023805,per_class_missingness_rate,,,,,,,,,
+deleterious,525.0,2394.0,0.21929824561403508,per_class_missingness_rate,,,,,,,,,
+benign,,,,mann_whitney_within_class,q_1,1.0,3297.0,2080.0,0.05,0.05,,,"feature is constant (nunique=1) -- uninformative, not tested"
+benign,,,,mann_whitney_within_class,q_2,4.0,3004.0,2080.0,0.03,0.03,3624845.5,2.0965524131512398e-66,"low-cardinality feature (nunique=4) -- p-value reflects differing proportions across discrete levels, not a continuous severity gradient; see discrete-level crosstab for interpretation"
+deleterious,,,,mann_whitney_within_class,q_1,1.0,525.0,1869.0,0.05,0.05,,,"feature is constant (nunique=1) -- uninformative, not tested"
+deleterious,,,,mann_whitney_within_class,q_2,4.0,264.0,1869.0,0.03,0.03,312372.0,1.4558892288376076e-25,"low-cardinality feature (nunique=4) -- p-value reflects differing proportions across discrete levels, not a continuous severity gradient; see discrete-level crosstab for interpretation"

@@ -1,0 +1,47 @@
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+# Toy transition scores (log-odds units) for a single synthetic variant
+# t1: L1->L2 (DNA->RNA), t2: L2->L3 (RNA->Protein), t3: L3->L4 (Protein->Pathway),
+# t4: L4->L5 (Pathway->Cellular Phenotype), t5: L5->L6 (Cellular->Organismal Phenotype)
+full_scores = {"t1": 1.2, "t2": 0.8, "t3": 1.5, "t4": 2.0, "t5": 1.0}
+
+def aggregate(scores_dict, strategy, all_keys=("t1","t2","t3","t4","t5")):
+    available = {k: v for k, v in scores_dict.items() if k in all_keys}
+    n_total = len(all_keys)
+    n_avail = len(available)
+    total = sum(available.values())
+    if strategy == "zero_fill":
+        return total / n_total
+    elif strategy == "renormalize":
+        return total / n_avail if n_avail > 0 else None
+    elif strategy == "undefined":
+        return None if n_avail < n_total else total / n_total
+    else:
+        raise ValueError("unknown strategy")
+
+full_agg = aggregate(full_scores, "zero_fill")  # all 5 present, all strategies agree here
+
+# Scenario B: Layer 5 missing -> t4 and t5 unavailable (2 of 5 transitions lost)
+missing_L5 = {"t1": 1.2, "t2": 0.8, "t3": 1.5}
+
+# Scenario C: Layer 1 missing -> t1 unavailable (1 of 5 transitions lost)
+missing_L1 = {"t2": 0.8, "t3": 1.5, "t4": 2.0, "t5": 1.0}
+
+strategies = ["zero_fill", "renormalize", "undefined"]
+print(f"Full data aggregate score: {full_agg:.3f}\n")
+
+for label, data in [("Missing Layer 5 (t4,t5 lost)", missing_L5),
+                     ("Missing Layer 1 (t1 lost)", missing_L1)]:
+    print(f"--- {label} ---")
+    for s in strategies:
+        val = aggregate(data, s)
+        if val is None:
+            print(f"  {s:12s}: UNDEFINED (flagged, not scored)")
+        else:
+            delta = val - full_agg
+            pct = 100 * delta / full_agg
+            print(f"  {s:12s}: {val:.3f}  (delta {delta:+.3f}, {pct:+.1f}%)")
+    print()

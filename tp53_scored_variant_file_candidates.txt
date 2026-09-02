@@ -1,0 +1,39 @@
+=== TP53 Scored Variant File Locator ===
+
+Searched 13 CSV/TSV files under C:\Users\jamoo\Downloads\MUTATION TO MEANING
+Filename keyword matches (3):
+  C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.csv
+  C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restriction_signcheck.csv
+  C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_structural_features.csv
+
+--- Schema of each filename match ---
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_coverage_breakdown.csv
+  Shape: (8, 5)
+  Columns: ['function_class', 'scored_status', 'consequence_group', 'in_dbd_range', 'n_variants']
+  Column keyword matches: []
+  First 3 rows:
+  function_class scored_status consequence_group  in_dbd_range  n_variants
+0         benign        scored          missense          True        2575
+1         benign        scored    nonsense_other          True         252
+2         benign      unscored          missense         False        1029
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_dbd_restriction_signcheck.csv
+  Shape: (4, 4)
+  Columns: ['label', 'n', 'mean_D_mu', 'median_D_mu']
+  Column keyword matches: ['label', 'mean_D_mu', 'median_D_mu']
+  First 3 rows:
+                                                                        label     n  mean_D_mu  median_D_mu
+0       A: POLICY-CORRECT (missing dropped, per locked policy) -- deleterious   166   6.208164     5.952029
+1            A: POLICY-CORRECT (missing dropped, per locked policy) -- benign  2827   6.247515     5.895033
+2  B: ZERO-FILL CONTRAST (diagnostic only -- policy-violating) -- deleterious  1127   0.914423     0.000000
+
+File: C:\Users\jamoo\Downloads\MUTATION TO MEANING\tp53_structural_features.csv
+  Shape: (196, 4)
+  Columns: ['canonical_position', 'q_3', 'q_4', 'source_structure']
+  Column keyword matches: ['canonical_position']
+  First 3 rows:
+   canonical_position       q_3       q_4 source_structure
+0                  94  0.005102  0.199357         1TUP_DBD
+1                  95  0.010204  0.152488         1TUP_DBD
+2                  96  0.053571  0.000000         1TUP_DBD

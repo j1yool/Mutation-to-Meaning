@@ -1,0 +1,50 @@
+======================================================================
+RESIDUE RANGE SOURCE RECONCILIATION -- Day 36 Block 1
+======================================================================
+
+--- compute_structural_features_tp53.py ---
+  Line 6 (matched: 94, 289):
+    DNA-binding domain bound to a DNA target site, canonical residues 94-289.
+  --- context ---
+    | residues covered by 1TUP (Cho, Gorina, Jeffrey & Pavletich 1994): the p53
+    | DNA-binding domain bound to a DNA target site, canonical residues 94-289.
+
+  Line 9 (matched: 94, 289):
+    auth chain A = p53 protein copy 1 (canonical residues 94-289, most complete)
+  --- context ---
+    | Chain identity confirmed via label/auth mapping (not assumed):
+    |     auth chain A = p53 protein copy 1 (canonical residues 94-289, most complete)
+    |     auth chains E, F = the two DNA strands
+
+  Line 12 (matched: 94, 289):
+    chain A is used since it has the widest resolved range (94-289).
+  --- context ---
+    |     Three near-identical p53 copies exist (A, B, C) in this asymmetric unit;
+    |     chain A is used since it has the widest resolved range (94-289).
+
+
+--- compute_structural_features.py ---
+  No literal occurrences of 94/194/289/312 found.
+
+--- tp53_coverage_breakdown.py ---
+  Line 54 (matched: 94, 194, 289):
+    remembered constant. (Prior notes disagreed: 94-289 vs. 194-289 --
+  --- context ---
+    |    so the number in the diagnosis doc is traceable to this run, not to a
+    |    remembered constant. (Prior notes disagreed: 94-289 vs. 194-289 --
+    |    this script settles it from source.)
+
+
+--- Ground truth: tp53_structural_features.csv (actual data) ---
+  canonical_position min: 94
+  canonical_position max: 289
+  unique positions: 196
+  total rows: 196
+  expected count if zero gaps (94-289): 196
+  gap count (expected - actual unique): 0
+
+  NOTE: this is what the structural feature build ACTUALLY produced, independent of what any docstring or comment claims. This is the range downstream code should treat as authoritative for q_3/q_4 coverage, since it's the range that data physically exists for.
+
+======================================================================
+END OF REPORT
+======================================================================

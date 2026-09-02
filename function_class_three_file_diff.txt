@@ -1,0 +1,105 @@
+function_class computation diff -- run_pipeline.py vs layer_feature_extraction.py vs layer_feature_extraction2.py
+Generated: 2026-08-07T22:44:40.498222
+==============================================================================
+
+FILE: run_pipeline.py
+------------------------------------------------------------------------------
+  assign_function_class() at lines 378-385:
+    def assign_function_class(raw_score):
+        if pd.isna(raw_score):
+            return None
+        if raw_score <= DELETERIOUS_Z:
+            return "deleterious"
+        if raw_score >= BENIGN_Z:
+            return "benign"
+        return "intermediate"
+  DELETERIOUS_Z = -1.0 (line 80)
+  BENIGN_Z      = 0.0 (line 81)
+  Canonical-source flags found:
+    TP53_68a: canonical=True  (line 390)
+    TP53_68b: canonical=False  (line 391)
+    TP53_68c: canonical=False  (line 392)
+    BRCA1_97: canonical=True  (line 393)
+
+FILE: layer_feature_extraction.py
+------------------------------------------------------------------------------
+  assign_function_class() at lines 267-274:
+    def assign_function_class(raw_score):
+        if pd.isna(raw_score):
+            return None
+        if raw_score <= DELETERIOUS_Z:
+            return "deleterious"
+        if raw_score >= BENIGN_Z:
+            return "benign"
+        return "intermediate"
+  DELETERIOUS_Z = -1.0 (line 65)
+  BENIGN_Z      = 0.0 (line 66)
+  Canonical-source flags found:
+    TP53_68a: canonical=True  (line 54)
+    TP53_68b: canonical=False  (line 55)
+    TP53_68c: canonical=False  (line 56)
+    BRCA1_97: canonical=True  (line 57)
+
+FILE: layer_feature_extraction2.py
+------------------------------------------------------------------------------
+  assign_function_class() at lines 284-291:
+    def assign_function_class(raw_score):
+        if pd.isna(raw_score):
+            return None
+        if raw_score <= DELETERIOUS_Z:
+            return "deleterious"
+        if raw_score >= BENIGN_Z:
+            return "benign"
+        return "intermediate"
+  DELETERIOUS_Z = -1.0 (line 82)
+  BENIGN_Z      = 0.0 (line 83)
+  Canonical-source flags found:
+    TP53_68a: canonical=False  (line 71)
+    TP53_68b: canonical=True  (line 72)
+    TP53_68c: canonical=False  (line 73)
+    BRCA1_97: canonical=True  (line 74)
+
+==============================================================================
+COMPARISON
+==============================================================================
+assign_function_class() logic: IDENTICAL across all files.
+DELETERIOUS_Z / BENIGN_Z thresholds: IDENTICAL across all files (DELETERIOUS_Z=-1.0, BENIGN_Z=0.0).
+
+TP53 canonical-source flag by file (THIS determines which raw_score
+column feeds assign_function_class -- 68-a and 68-b are DIFFERENT
+assay conditions with different score distributions, per the v6
+docstring's own documented rationale for switching):
+
+  run_pipeline.py:
+    TP53_68a canonical = True
+    TP53_68b canonical = False
+  layer_feature_extraction.py:
+    TP53_68a canonical = True
+    TP53_68b canonical = False
+  layer_feature_extraction2.py:
+    TP53_68a canonical = False
+    TP53_68b canonical = True
+
+VERDICT: TP53 canonical-source flag is INCONSISTENT across files.
+    run_pipeline.py treats TP53_68a as canonical ground truth.
+    layer_feature_extraction.py treats TP53_68a as canonical ground truth.
+    layer_feature_extraction2.py treats TP53_68b as canonical ground truth.
+
+This is the named cause of the 3788 vs 4043 benign-count divergence:
+layer_feature_extraction2.py documents an intentional, reasoned switch of
+TP53 ground truth from 68-a to 68-b (per tp53_threshold_decision.md --
+68-a is a dominant-negative interference assay with no published discrete
+cutoff; 68-b is the dedicated intrinsic-LOF screen with a cleaner bimodal
+split per Giacomelli et al. Fig. 2g). run_pipeline.py was never updated to
+match that decision and still hardcodes 68-a as canonical. The three files
+are NOT running 'the same nominally shared logic' on different data --
+they are running identical logic on two DIFFERENT ground-truth columns,
+because one file reflects a decision the other two predate or missed.
+
+This is NOT a bug in assign_function_class() or the thresholds themselves
+(both confirmed identical above). It is a propagation failure: a locked
+decision (tp53_threshold_decision.md) was applied in one file and not
+carried into the consolidated pipeline. Fix is out of scope for this block
+(no-fix-before-named-cause) but is now a named, one-line target: update
+run_pipeline.py's file_specs to set TP53_68a canonical=False,
+TP53_68b canonical=True, matching layer_feature_extraction2.py.

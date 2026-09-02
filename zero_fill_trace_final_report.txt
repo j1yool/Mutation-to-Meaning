@@ -1,0 +1,26 @@
+======================================================================
+STEP 1: Locate tp53_dbd_restricted_signcheck.py and confirm structure
+======================================================================
+Found: tp53_dbd_restricted_signcheck.py
+Comparison A label ('POLICY-CORRECT') found in source: True
+Comparison B label ('ZERO-FILL CONTRAST') found in source: True
+
+======================================================================
+STEP 2: Independently reconstruct Comparison A and B outputs
+======================================================================
+WARNING: tp53_dmu_scored.csv not found. Cannot independently reconstruct A/B values today. Falling back to Step 3's text-search approach only — the propagation trace will be weaker without exact numbers to match.
+
+======================================================================
+STEP 3: Search downstream docs for A-value vs B-value propagation
+======================================================================
+Downstream files to search: []
+Skipped — no reconstructed comparison values from Step 2 to search for.
+
+======================================================================
+STEP 4: Verdict scaffold — complete by hand, append to zero_fill_audit_v1.md
+======================================================================
+[ ] Downstream files match Comparison A values only -> FAIL stands as computed correctly; zero-fill fully closed as root cause, no action needed.
+[ ] Downstream files match Comparison B values anywhere -> transcription bug confirmed; locate exact file/line, correct to Comparison A's number, do NOT rerun the sign-check script itself.
+[ ] No clear match either way -> reported number's provenance still unconfirmed; state this honestly rather than guessing, carries forward.
+
+Per Day 37 framing, this closes the zero-fill carry-forward item either way — the outcome is a definite verdict (compliant / transcription bug located and fixed / genuinely unresolved), not a rerun of the check.

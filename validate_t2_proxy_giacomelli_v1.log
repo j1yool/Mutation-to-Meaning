@@ -1,0 +1,12 @@
+2026-08-27 23:34:48,981 | INFO | ============================================================
+2026-08-27 23:34:48,982 | INFO | SELF-TEST: centroid separation + Mann-Whitney U pipeline
+2026-08-27 23:34:48,983 | INFO | ============================================================
+2026-08-27 23:34:48,990 | INFO | [SELF-TEST PASS] centroid_sep=0.7963 (~0.8 expected), p=7.078e-10, correctly evaluates as CONFIRMED against locked threshold on this cleanly-separated fixture.
+2026-08-27 23:34:48,991 | INFO | ============================================================
+2026-08-27 23:34:48,997 | INFO | Auto-discovered variant_layer_features_v3.csv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\variant_layer_features_v3.csv
+2026-08-27 23:34:49,002 | INFO | Auto-discovered t2_proxy_scores_v1.tsv -> C:\Users\jamoo\Downloads\MUTATION TO MEANING\data\t2_proxy_scores_v1.tsv
+2026-08-27 23:34:49,306 | INFO | Arm-b (Giacomelli, TP53_68b) rows: 8274
+2026-08-27 23:34:49,318 | INFO | Arm-b rows with binary benign/deleterious label (intermediate excluded by design): 5671 (4215 benign, 1456 deleterious)
+2026-08-27 23:34:49,377 | INFO | Arm-b rows with a real t2_proxy value AND a binary label: 5072 (3853 benign, 1219 deleterious)
+2026-08-27 23:34:49,388 | INFO | Findings doc written to C:\Users\jamoo\Downloads\MUTATION TO MEANING\writing\t2_proxy_validation_v1.md
+2026-08-27 23:34:49,389 | INFO | VERDICT: CONFIRMED

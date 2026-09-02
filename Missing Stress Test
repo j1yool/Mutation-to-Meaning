@@ -1,0 +1,207 @@
+"""
+missing_data_stress_test.py
+Day 28 — Mutation-to-Meaning Distance
+Purpose: Stress-test the provisional missing-data policy (Day 26 addendum)
+against the REAL D(mu) formula, using the REAL Day 21 scenarios as full-data
+baselines. Builds Variant D (exactly 1 transition missing) and Variant E
+(exactly 2 transitions missing) and confirms:
+  - 1 missing -> renormalize produces a sensible score
+  - 2 missing -> flagged undefined, not silently scored
+
+Policy under test (Day 26 addendum, aggregate_metric_v1.md):
+  - 2+ transitions missing -> undefined, do not score
+  - exactly 1 transition missing -> renormalize permitted
+  - zero-fill is not adopted as a default under either condition
+
+Note: D(mu) as actually specified sums Transitions 1-4 only (T5 is the
+non-composable C(phi, Omega) re-typing and was never part of D(mu)).
+"Missing Layer 5" from the Day 27 forward note doesn't correspond to a
+missing D(mu) term under this partition -- the closest real analog is a
+missing Transition 4 (Structure->Function) score, which layers_v1.md
+already anticipates: "if no functional annotation exists ... I_loss^(4)
+is left unscored and flagged [annotation-sparse]." This script treats
+missingness generically across T1-T4 and flags this renumbering issue
+explicitly rather than silently reusing the old "Layer 5" label.
+"""
+
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+import numpy as np
+import pandas as pd
+
+O_MAX = 50.0
+W_I = 1.0
+TRANSITIONS = ["T1_DNA_RNA", "T2_RNA_Protein", "T3_Protein_Structure", "T4_Structure_Function"]
+
+def s_i(q_i, o_max=O_MAX):
+    O_i = 1.0 + (o_max - 1.0) * q_i
+    return np.log(O_i)
+
+# =====================================================================
+# SECTION 1: FULL-DATA BASELINES (real Day 21 scenarios)
+# =====================================================================
+
+SCENARIOS_FULL = {
+    "clean_LOF":          [0.05, 0.95, 0.98, 0.98],
+    "synonymous":         [0.02, 0.01, 0.01, 0.01],
+    "ambiguous_missense": [0.05, 0.03, 0.50, 0.50],
+}
+
+def D_mu_full(q_vec):
+    s_vals = [s_i(q) for q in q_vec]
+    return sum(W_I * s for s in s_vals), s_vals
+
+print("=" * 78)
+print("SECTION 1: Full-data baselines (Day 21 scenarios, all 4 transitions present)")
+print("=" * 78)
+
+baselines = {}
+for label, q_vec in SCENARIOS_FULL.items():
+    total, s_vals = D_mu_full(q_vec)
+    baselines[label] = {"q": q_vec, "s": s_vals, "D_mu": total}
+    print(f"  {label:20s} D(mu) = {total:.4f}")
+
+# =====================================================================
+# SECTION 2: THREE MISSING-DATA STRATEGIES
+# =====================================================================
+
+def D_mu_zero_fill(q_vec, missing_idx):
+    """Missing transitions treated as q_i = 0 (no loss). NOT adopted as
+    policy -- included only for contrast, per Day 26 finding."""
+    q_filled = [0.0 if i in missing_idx else q for i, q in enumerate(q_vec)]
+    return D_mu_full(q_filled)[0]
+
+def D_mu_renormalize(q_vec, missing_idx):
+    """Sum available s_i, rescale by (4 / n_present) to preserve the
+    same per-transition average magnitude as if all 4 were present.
+    Only valid under policy when exactly 1 transition is missing."""
+    present = [q for i, q in enumerate(q_vec) if i not in missing_idx]
+    n_present = len(present)
+    if n_present == 0:
+        return None
+    s_present = [s_i(q) for q in present]
+    return (4.0 / n_present) * sum(W_I * s for s in s_present)
+
+def D_mu_undefined(q_vec, missing_idx):
+    """Per policy: 2+ missing -> flagged, not scored."""
+    return None  # explicit: no numeric score produced
+
+# =====================================================================
+# SECTION 3: VARIANT D -- exactly 1 transition missing
+# Use the ambiguous_missense profile as the base (most realistic
+# mid-scale case) and knock out Transition 4 (Structure->Function) --
+# the transition layers_v1.md itself flags as most likely to be sparse
+# ("[annotation-sparse]", "candidate weak link").
+# =====================================================================
+
+print("\n" + "=" * 78)
+print("SECTION 3: Variant D -- 1 transition missing (T4, Structure->Function)")
+print("=" * 78)
+
+base_label = "ambiguous_missense"
+base_q = SCENARIOS_FULL[base_label]
+missing_1 = {3}  # index 3 = T4_Structure_Function
+
+full_score = baselines[base_label]["D_mu"]
+zero_fill_1 = D_mu_zero_fill(base_q, missing_1)
+renorm_1 = D_mu_renormalize(base_q, missing_1)
+undefined_1 = D_mu_undefined(base_q, missing_1)
+
+print(f"  Base scenario: {base_label}, full D(mu) = {full_score:.4f}")
+print(f"  Missing: {TRANSITIONS[3]}")
+print(f"  zero_fill  -> D(mu) = {zero_fill_1:.4f}  (delta = {zero_fill_1 - full_score:+.4f}, "
+      f"{100*(zero_fill_1 - full_score)/full_score:+.1f}%)  [NOT policy -- shown for contrast]")
+print(f"  renormalize-> D(mu) = {renorm_1:.4f}  (delta = {renorm_1 - full_score:+.4f}, "
+      f"{100*(renorm_1 - full_score)/full_score:+.1f}%)  [POLICY-PERMITTED for 1 missing]")
+print(f"  undefined  -> {undefined_1}  [not scored -- policy reserves this for 2+ missing, "
+      f"shown here only to confirm the 1-missing case does NOT trigger it]")
+
+# =====================================================================
+# SECTION 4: VARIANT E -- exactly 2 transitions missing
+# Knock out T3 and T4 together (Protein->Structure AND Structure->Function),
+# simulating a variant with no structural/functional annotation at all --
+# the realistic worst case for a novel missense variant outside a
+# well-characterized domain.
+# =====================================================================
+
+print("\n" + "=" * 78)
+print("SECTION 4: Variant E -- 2 transitions missing (T3 and T4)")
+print("=" * 78)
+
+missing_2 = {2, 3}  # T3_Protein_Structure, T4_Structure_Function
+
+zero_fill_2 = D_mu_zero_fill(base_q, missing_2)
+renorm_2 = D_mu_renormalize(base_q, missing_2)
+undefined_2 = D_mu_undefined(base_q, missing_2)
+
+print(f"  Base scenario: {base_label}, full D(mu) = {full_score:.4f}")
+print(f"  Missing: {TRANSITIONS[2]}, {TRANSITIONS[3]}")
+print(f"  zero_fill  -> D(mu) = {zero_fill_2:.4f}  (delta = {zero_fill_2 - full_score:+.4f}, "
+      f"{100*(zero_fill_2 - full_score)/full_score:+.1f}%)  [NOT policy]")
+print(f"  renormalize-> D(mu) = {renorm_2:.4f}  (delta = {renorm_2 - full_score:+.4f}, "
+      f"{100*(renorm_2 - full_score)/full_score:+.1f}%)  [POLICY DOES NOT PERMIT this for 2+ missing "
+      f"-- shown only to demonstrate why: see Section 5]")
+print(f"  undefined  -> {undefined_2}  [CORRECT policy outcome: flagged, not scored]")
+
+# =====================================================================
+# SECTION 5: WHY 2+ MISSING BREAKS RENORMALIZE (the actual stress test)
+# Confirm the Day 26 finding generalizes to this real formula: rescaling
+# by (4/n_present) assumes the missing transitions were "average" in
+# magnitude. If they weren't, renormalize either overcorrects or
+# undercorrects. Show this concretely for Variant E.
+# =====================================================================
+
+print("\n" + "=" * 78)
+print("SECTION 5: Why renormalize is unsafe at 2+ missing (quantified)")
+print("=" * 78)
+
+s_present_E = [s_i(base_q[i]) for i in range(4) if i not in missing_2]
+s_missing_E = [s_i(base_q[i]) for i in range(4) if i in missing_2]
+mean_present = np.mean(s_present_E)
+mean_missing = np.mean(s_missing_E)
+
+print(f"  Mean s_i among PRESENT transitions (T1,T2): {mean_present:.4f}")
+print(f"  Mean s_i among MISSING transitions (T3,T4): {mean_missing:.4f}")
+print(f"  These differ by {abs(mean_present - mean_missing):.4f} -- renormalize's assumption "
+      f"that missing transitions resemble present ones does not hold here, because "
+      f"T3/T4 in this scenario are deliberately mid-scale (q=0.50) while T1/T2 are "
+      f"near-zero (q=0.05, 0.03). The renormalized score of {renorm_2:.4f} substantially "
+      f"UNDERSTATES the true ambiguity contribution that T3/T4 were carrying in the "
+      f"full-data case -- confirming why 2+ missing is flagged undefined rather than scored.")
+
+# =====================================================================
+# SECTION 6: SUMMARY TABLE FOR missing_data_stress_test.md
+# =====================================================================
+
+rows = [
+    {"variant": "D (1 missing: T4)", "n_missing": 1, "full_D_mu": full_score,
+     "zero_fill": zero_fill_1, "renormalize": renorm_1, "undefined": "n/a (policy doesn't apply)"},
+    {"variant": "E (2 missing: T3,T4)", "n_missing": 2, "full_D_mu": full_score,
+     "zero_fill": zero_fill_2, "renormalize": f"{renorm_2:.4f} (unsafe, see Section 5)",
+     "undefined": "FLAGGED (correct policy outcome)"},
+]
+df_summary = pd.DataFrame(rows)
+print("\n" + "=" * 78)
+print("SECTION 6: Summary")
+print("=" * 78)
+print(df_summary.to_string(index=False))
+
+out_path = "data/day28_missing_data_stress_test.csv"
+df_summary.to_csv(out_path, index=False)
+print(f"\nExported: {out_path}")
+print("\nWrite missing_data_stress_test.md now, including:")
+print("  1. Variant D confirms renormalize is safe/sensible at 1-missing (Section 3).")
+print("  2. Variant E confirms renormalize is NOT safe at 2-missing, quantified in Section 5 --")
+print("     supports keeping the 'flag as undefined' policy for 2+ missing.")
+print("  3. Explicit note: 'Layer 5' in the Day 27 forward note refers to the old five-")
+print("     transition scheme. Under the current D(mu) = T1-T4 partition, there is no")
+print("     separately-scored Layer 5 term -- the closest analog is a missing T4")
+print("     (Structure->Function) score, which layers_v1.md already flags as")
+print("     [annotation-sparse]. State plainly that Findlay/Giacomelli assays are")
+print("     Layer-5-in-the-old-numbering (i.e., functional/cellular readouts feeding")
+print("     the non-composable Transition 5), so the untested gap isn't about a term")
+print("     inside D(mu) at all -- it's about how sparse T4 annotation coverage will")
+print("     be in the BRCA1/TP53 validation set, which is a real and still-open risk.")

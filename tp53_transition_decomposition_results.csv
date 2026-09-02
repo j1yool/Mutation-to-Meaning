@@ -1,0 +1,5 @@
+transition,q_column,n_deleterious,n_benign,mean_deleterious,mean_benign,U_statistic,p_value,correct_direction,status,note
+T1_DNA_to_RNA,q_1,1456,4215,1.2383742310432684,1.2383742310432684,,,,DEGENERATE_CONSTANT,"q_i constant at 0.05 across entire tested population -- no test run, no information available."
+T2_RNA_to_Protein,q_2,1456,4215,1.3796462357785113,0.92809233847601,3679666.5,2.106019323642786e-105,True,TESTED,
+T3_Protein_to_Structure,q_3,1220,1282,3.3346493909800836,2.750440613692876,1126909.5,7.628543964369259e-82,True,TESTED,
+T4_Structure_to_Function,q_4,1220,1282,0.802528856218159,0.8831596450614064,765673.0,0.8533236326339024,False,TESTED,

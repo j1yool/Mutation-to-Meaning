@@ -1,0 +1,11 @@
+data/
+*.gtf
+*.gtf.gz
+*.tar
+*.bed.gz
+*.vcf
+*.vcf.gz
+*.gz
+AlphaMissense_aa_substitutions.tsv
+__pycache__/
+*.pyc
