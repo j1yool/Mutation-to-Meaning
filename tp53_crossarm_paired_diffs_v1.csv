@@ -1,0 +1,7 @@
+comparison,metric,diff_point_pp,ci_low,ci_high
+vcep_cross - control_matched,concordance,20.998980632008163,17.125382262996943,24.872579001019368
+vcep_cross - control_matched,concordance_decided,6.817667758047236,4.067774585180087,9.801534979968773
+vcep_cross - single_dne_arm,concordance,-5.402650356778793,-6.82976554536188,-4.0774719673802196
+vcep_cross - single_dne_arm,concordance_decided,9.345481830320892,7.544158960671884,11.301761559518496
+vcep_cross - single_lof_arm,concordance,-10.39755351681957,-12.3369011213048,-8.460754332313968
+vcep_cross - single_lof_arm,concordance_decided,4.350578670280115,3.0109337308617485,5.745725726742853
