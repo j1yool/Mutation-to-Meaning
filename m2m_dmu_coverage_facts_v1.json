@@ -1,0 +1,40 @@
+{
+  "BRCA1": {
+    "n_positions": 301,
+    "min_pos": 4,
+    "max_pos": 1855,
+    "segments": [
+      [
+        4,
+        97
+      ],
+      [
+        1649,
+        1855
+      ]
+    ],
+    "full_common_n": 307,
+    "full_common_distinct": 295,
+    "covered_primary_n": 286,
+    "covered_primary_distinct": 274,
+    "covered_secondary_n": 286,
+    "covered_secondary_distinct": 274
+  },
+  "TP53": {
+    "n_positions": 196,
+    "min_pos": 94,
+    "max_pos": 289,
+    "segments": [
+      [
+        94,
+        289
+      ]
+    ],
+    "full_common_n": 295,
+    "full_common_distinct": 278,
+    "covered_primary_n": 211,
+    "covered_primary_distinct": 198,
+    "covered_secondary_n": 213,
+    "covered_secondary_distinct": 200
+  }
+}
