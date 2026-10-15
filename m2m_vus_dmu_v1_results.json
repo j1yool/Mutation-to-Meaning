@@ -1,0 +1,116 @@
+{
+  "provenance": {
+    "script": "C:\\Users\\jamoo\\Downloads\\MUTATION TO MEANING\\m2m_vus_dmu_v1.py",
+    "script_sha256": "4b675e2506b1db92fe630444c46d7fbcd95a6b914f3cac043d596105b9878aac",
+    "seed": 84,
+    "B": 2000,
+    "layer": {
+      "path": "C:\\Users\\jamoo\\Downloads\\MUTATION TO MEANING\\data\\variant_layer_features_v3_q2corrected.csv",
+      "sha256": "18b344800d4dc36c13ede8aec024299d0f4fae61596ea3b43864971d0d6ff2ce"
+    },
+    "keys": {
+      "BRCA1": {
+        "path": "C:\\Users\\jamoo\\Downloads\\MUTATION TO MEANING\\brca1_variant_key_sift_cadd_am_v1.tsv",
+        "sha256": "c0bf42692b1d05004f58baedc25bc552ffe5b7bfdba42bc372a7e2939666916e"
+      },
+      "TP53": {
+        "path": "C:\\Users\\jamoo\\Downloads\\MUTATION TO MEANING\\tp53_variant_key_sift_cadd_am_v1.tsv",
+        "sha256": "aecbb63e87023f68090d85ddb8939e08de0664a3f56bf1177a19cb87cbe594ca"
+      }
+    }
+  },
+  "counts": {
+    "BRCA1": {
+      "tier_rows": 428,
+      "in_scope": 374,
+      "covered": 355,
+      "distinct_positions": 206
+    },
+    "TP53": {
+      "tier_rows": 623,
+      "in_scope": 601,
+      "covered": 334,
+      "distinct_positions": 156
+    }
+  },
+  "reproduction": {
+    "BRCA1": {
+      "expected": 0.7051,
+      "got": 0.7050906795224977,
+      "n": 286,
+      "n_pos": 198,
+      "n_neg": 88,
+      "ok": 1.0
+    },
+    "TP53": {
+      "expected": 0.7309,
+      "got": 0.7309294871794871,
+      "n": 211,
+      "n_pos": 195,
+      "n_neg": 16,
+      "ok": 1.0
+    }
+  },
+  "results": {
+    "BRCA1": {
+      "n_vus": 355,
+      "n_vus_positions": 206,
+      "n_path": 198,
+      "n_ben": 88,
+      "A_path": 0.34117939963010385,
+      "A_ben": 0.546606914212548,
+      "cluster": {
+        "A_path_ci": [
+          0.2624595368020045,
+          0.4275781293236302
+        ],
+        "A_ben_ci": [
+          0.4661341347788885,
+          0.6263969868515322
+        ],
+        "verdict": "NEAR_BENIGN"
+      },
+      "row": {
+        "A_path_ci": [
+          0.29606629677052215,
+          0.38755904111537914
+        ],
+        "A_ben_ci": [
+          0.47951424455825864,
+          0.6135515364916773
+        ],
+        "verdict": "NEAR_BENIGN"
+      }
+    },
+    "TP53": {
+      "n_vus": 334,
+      "n_vus_positions": 156,
+      "n_path": 195,
+      "n_ben": 16,
+      "A_path": 0.2684784277598649,
+      "A_ben": 0.5075785928143712,
+      "cluster": {
+        "A_path_ci": [
+          0.20546054948813977,
+          0.33837026490489075
+        ],
+        "A_ben_ci": [
+          0.3658844022737712,
+          0.6656448247310395
+        ],
+        "verdict": "NEAR_BENIGN"
+      },
+      "row": {
+        "A_path_ci": [
+          0.22640622600951943,
+          0.31168624289881774
+        ],
+        "A_ben_ci": [
+          0.3604837200598802,
+          0.6601188248502993
+        ],
+        "verdict": "NEAR_BENIGN"
+      }
+    }
+  }
+}
