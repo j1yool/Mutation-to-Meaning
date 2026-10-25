@@ -1,0 +1,81 @@
+===== T0 variant_summary_2015-02.txt.gz (sha256 76c2bc1490ec35e683b146c5de1d54edc9a7284541aca1613f606e35802d9945)
+columns read: ['AlleleID', 'Type', 'Name', 'GeneSymbol', 'Assembly', 'HGVS(p.)']
+rows scanned: 281023 | BRCA1/TP53 rows: 5997 | distinct AlleleID: 3060
+GeneSymbol counts: {'BRCA1': 5605, 'TP53': 392}
+Assembly counts: {'GRCh37': 2933, 'GRCh38': 2932, nan: 127, 'NCBI36': 5}
+Type counts (top 10): {'single nucleotide variant': 3662, 'deletion': 1574, 'duplication': 363, 'insertion': 256, 'indel': 92, 'protein only': 29, 'undetermined variant': 21}
+HGVS(p.) column present: True
+Name rows containing '(p.': 5063 | matching single-residue missense pattern: 2798
+HGVS(p.) non-empty: 2622
+--- BRCA1: first 8 rows ---
+  32699 | single nucleotide variant | GRCh37 | NM_007294.3(BRCA1):c.190T>G (p.Cys64Gly) | NP_009225.1:p.Cys64Gly
+  32699 | single nucleotide variant | GRCh38 | NM_007294.3(BRCA1):c.190T>G (p.Cys64Gly) | NP_009225.1:p.Cys64Gly
+  32700 | single nucleotide variant | GRCh37 | NM_007294.3(BRCA1):c.181T>G (p.Cys61Gly) | nan
+  32700 | single nucleotide variant | GRCh38 | NM_007294.3(BRCA1):c.181T>G (p.Cys61Gly) | nan
+  32701 | deletion | GRCh37 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs) | nan
+  32701 | deletion | GRCh38 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs) | nan
+  32702 | insertion | nan | BRCA1, 59-BP INS | -
+  32704 | deletion | GRCh37 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs) | nan
+--- BRCA1: 6 rows with a p. notation that is NOT a single-residue missense ---
+  32701 | deletion | GRCh37 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs) | nan
+  32701 | deletion | GRCh38 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs) | nan
+  32704 | deletion | GRCh37 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs) | nan
+  32704 | deletion | GRCh38 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs) | nan
+  32705 | deletion | GRCh37 | NM_007294.3(BRCA1):c.2296_2297delAG (p.Ser766Terfs) | NP_009225.1:p.Ser766Terfs
+  32705 | deletion | GRCh38 | NM_007294.3(BRCA1):c.2296_2297delAG (p.Ser766Terfs) | NP_009225.1:p.Ser766Terfs
+--- TP53: first 8 rows ---
+  27386 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.742C>T (p.Arg248Trp) | NP_000537.3:p.Arg248Trp
+  27386 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.742C>T (p.Arg248Trp) | NP_000537.3:p.Arg248Trp
+  27387 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.772G>A (p.Glu258Lys) | nan
+  27387 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.772G>A (p.Glu258Lys) | nan
+  27388 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.733G>T (p.Gly245Cys) | NP_000537.3:p.Gly245Cys
+  27388 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.733G>T (p.Gly245Cys) | NP_000537.3:p.Gly245Cys
+  27389 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.755T>C (p.Leu252Pro) | nan
+  27389 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.755T>C (p.Leu252Pro) | nan
+--- TP53: 6 rows with a p. notation that is NOT a single-residue missense ---
+  27400 | deletion | GRCh37 | NM_000546.5(TP53):c.627_628delAA (p.Asn210Hisfs) | NP_000537.3:p.Asn210Hisfs
+  27400 | deletion | GRCh38 | NM_000546.5(TP53):c.627_628delAA (p.Asn210Hisfs) | NP_000537.3:p.Asn210Hisfs
+  52760 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.639A>G (p.Arg213=) | NP_000537.3:p.Arg213=
+  52760 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.639A>G (p.Arg213=) | NP_000537.3:p.Arg213=
+  52761 | deletion | GRCh37 | NM_000546.5(TP53):c.718_741del24 (p.Ser240_Asn247del) | nan
+  52761 | deletion | GRCh38 | NM_000546.5(TP53):c.718_741del24 (p.Ser240_Asn247del) | nan
+===== T1 variant_summary_2018-08.txt.gz (sha256 077b9d5c12507c409dccba145de78402a5b867dc55782678ea59af2cc65d44d2)
+columns read: ['AlleleID', 'Type', 'Name', 'GeneSymbol', 'Assembly']
+rows scanned: 860534 | BRCA1/TP53 rows: 16424 | distinct AlleleID: 8308
+GeneSymbol counts: {'BRCA1': 13789, 'TP53': 2605, 'TP53;WRAP53': 14, 'subset of 232 genes:PAFAH1B1;TP53': 3, 'subset of 325 genes:PAFAH1B1;TP53': 3, 'subset of 342 genes:PAFAH1B1;TP53': 3}
+Assembly counts: {'GRCh37': 8126, 'GRCh38': 8118, nan: 173, 'NCBI36': 7}
+Type counts (top 10): {'single nucleotide variant': 11107, 'deletion': 3278, 'duplication': 998, 'insertion': 656, 'indel': 318, 'protein only': 31, 'undetermined variant': 16, 'copy number gain': 11, 'copy number loss': 7, 'inversion': 2}
+HGVS(p.) column present: False
+Name rows containing '(p.': 12565 | matching single-residue missense pattern: 6496
+--- BRCA1: first 8 rows ---
+  32699 | single nucleotide variant | GRCh37 | NM_007294.3(BRCA1):c.190T>G (p.Cys64Gly)
+  32699 | single nucleotide variant | GRCh38 | NM_007294.3(BRCA1):c.190T>G (p.Cys64Gly)
+  32700 | single nucleotide variant | GRCh37 | NM_007294.3(BRCA1):c.181T>G (p.Cys61Gly)
+  32700 | single nucleotide variant | GRCh38 | NM_007294.3(BRCA1):c.181T>G (p.Cys61Gly)
+  32701 | deletion | GRCh37 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs)
+  32701 | deletion | GRCh38 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs)
+  32702 | insertion | nan | BRCA1, 59-BP INS
+  32704 | deletion | GRCh37 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs)
+--- BRCA1: 6 rows with a p. notation that is NOT a single-residue missense ---
+  32701 | deletion | GRCh37 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs)
+  32701 | deletion | GRCh38 | NM_007294.3(BRCA1):c.68_69delAG (p.Glu23Valfs)
+  32704 | deletion | GRCh37 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs)
+  32704 | deletion | GRCh38 | NM_007294.3(BRCA1):c.1175_1214del40 (p.Leu392Glnfs)
+  32705 | deletion | GRCh37 | NM_007294.3(BRCA1):c.2296_2297delAG (p.Ser766Terfs)
+  32705 | deletion | GRCh38 | NM_007294.3(BRCA1):c.2296_2297delAG (p.Ser766Terfs)
+--- TP53: first 8 rows ---
+  27386 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.742C>T (p.Arg248Trp)
+  27390 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.215C>G (p.Pro72Arg)
+  27391 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.747G>T (p.Arg249Ser)
+  27391 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.747G>T (p.Arg249Ser)
+  27386 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.742C>T (p.Arg248Trp)
+  27387 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.772G>A (p.Glu258Lys)
+  27387 | single nucleotide variant | GRCh38 | NM_000546.5(TP53):c.772G>A (p.Glu258Lys)
+  27392 | single nucleotide variant | GRCh37 | NM_000546.5(TP53):c.469G>T (p.Val157Phe)
+--- TP53: 6 rows with a p. notation that is NOT a single-residue missense ---
+  27400 | deletion | GRCh37 | NM_000546.5(TP53):c.627_628delAA (p.Asn210Hisfs)
+  27400 | deletion | GRCh38 | NM_000546.5(TP53):c.627_628delAA (p.Asn210Hisfs)
+  27416 | deletion | GRCh38 | NM_000546.5(TP53):c.532delC (p.His178Thrfs)
+  27416 | deletion | GRCh37 | NM_000546.5(TP53):c.532delC (p.His178Thrfs)
+  27419 | duplication | GRCh38 | NM_000546.5(TP53):c.475_481dupGCCATGG (p.Ala161Glyfs)
+  27419 | duplication | GRCh37 | NM_000546.5(TP53):c.475_481dupGCCATGG (p.Ala161Glyfs)
