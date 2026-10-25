@@ -1,0 +1,3 @@
+role	name	url	bytes	sha256	has_VariationID
+T0	variant_summary_2015-02.txt.gz	https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2015/variant_summary_2015-02.txt.gz	8915895	76c2bc1490ec35e683b146c5de1d54edc9a7284541aca1613f606e35802d9945	False
+T1	variant_summary_2018-08.txt.gz	https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/2018/variant_summary_2018-08.txt.gz	30815993	077b9d5c12507c409dccba145de78402a5b867dc55782678ea59af2cc65d44d2	True
