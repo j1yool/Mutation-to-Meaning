@@ -1,0 +1,126 @@
+{
+  "provenance": {
+    "script": "m2m_reclass_run_v1.py",
+    "script_sha256": "ed2b6bcfcf0fa0b9de07b2c412d1e426aede1da33ece7f61e146c06ec29dcf13",
+    "header_commit": "980590c 2026-10-24 17:04:46 -0700",
+    "B": 2000,
+    "seed": 91,
+    "alpha": 0.0125,
+    "selection": {
+      "T0": {
+        "name": "variant_summary_2015-02.txt.gz",
+        "sha256": "76c2bc1490ec35e683b146c5de1d54edc9a7284541aca1613f606e35802d9945"
+      },
+      "T1": {
+        "name": "variant_summary_2018-08.txt.gz",
+        "sha256": "077b9d5c12507c409dccba145de78402a5b867dc55782678ea59af2cc65d44d2"
+      }
+    },
+    "reproduction": {
+      "BRCA1": {
+        "expected": 0.7051,
+        "got": 0.7050906795224977,
+        "n": 286,
+        "ok": true
+      },
+      "TP53": {
+        "expected": 0.7309,
+        "got": 0.7309294871794871,
+        "n": 211,
+        "ok": true
+      }
+    },
+    "input_sha256": {
+      "layer": "18b344800d4dc36c13ede8aec024299d0f4fae61596ea3b43864971d0d6ff2ce",
+      "keys": {
+        "BRCA1": "c0bf42692b1d05004f58baedc25bc552ffe5b7bfdba42bc372a7e2939666916e",
+        "TP53": "aecbb63e87023f68090d85ddb8939e08de0664a3f56bf1177a19cb87cbe594ca"
+      }
+    },
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  },
+  "counts": {
+    "BRCA1": {
+      "t0_vus_alleles": 905,
+      "excl_outside_window": 494,
+      "arm_STABLE": 101,
+      "excl_no_single_residue_missense_pattern": 194,
+      "excl_other_T1_string": 13,
+      "other_T1_strings": {
+        "Conflicting interpretations of pathogenicity": 13
+      },
+      "arm_RECLASS_PATH": 32,
+      "arm_RECLASS_BEN": 4,
+      "excl_non_canonical_transcript": 67
+    },
+    "TP53": {
+      "t0_vus_alleles": 73,
+      "excl_outside_window": 36,
+      "excl_no_single_residue_missense_pattern": 6,
+      "arm_STABLE": 21,
+      "excl_other_T1_string": 5,
+      "other_T1_strings": {
+        "Conflicting interpretations of pathogenicity": 5
+      },
+      "arm_RECLASS_PATH": 1,
+      "excl_non_canonical_transcript": 4
+    }
+  },
+  "contrasts": [
+    {
+      "gene": "BRCA1",
+      "contrast": "RECLASS_PATH_vs_STABLE",
+      "n_arm": 32,
+      "pos_arm": 27,
+      "n_stable": 101,
+      "pos_stable": 87,
+      "median_D_arm": 4.706362611751466,
+      "median_D_stable": 3.3409301614239872,
+      "A": 0.7153465346534653,
+      "ci_cluster_98.75": [
+        0.5720600758429248,
+        0.8453933474682789
+      ],
+      "ci_row_98.75_sensitivity": [
+        0.5939810875618812,
+        0.833075495049505
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "gene": "BRCA1",
+      "contrast": "RECLASS_BEN_vs_STABLE",
+      "n_arm": 4,
+      "pos_arm": 4,
+      "n_stable": 101,
+      "pos_stable": 87,
+      "median_D_arm": 1.7907750926850765,
+      "median_D_stable": 3.3409301614239872,
+      "verdict": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "gene": "TP53",
+      "contrast": "RECLASS_PATH_vs_STABLE",
+      "n_arm": 1,
+      "pos_arm": 1,
+      "n_stable": 21,
+      "pos_stable": 17,
+      "median_D_arm": 0.5106358289602664,
+      "median_D_stable": 0.186322873151318,
+      "verdict": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "gene": "TP53",
+      "contrast": "RECLASS_BEN_vs_STABLE",
+      "n_arm": 0,
+      "pos_arm": 0,
+      "n_stable": 21,
+      "pos_stable": 17,
+      "median_D_arm": null,
+      "median_D_stable": 0.186322873151318,
+      "verdict": "DESCRIPTIVE_ONLY"
+    }
+  ]
+}
