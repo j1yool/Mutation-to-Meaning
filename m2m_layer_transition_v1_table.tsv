@@ -1,0 +1,7 @@
+gene	function_class	n_missense	n_q3	n_q4	n_covered
+BRCA1	benign	586	527	527	527
+BRCA1	deleterious	524	509	509	509
+BRCA1	intermediate	976	900	900	900
+TP53	benign	3883	1149	1149	1149
+TP53	deleterious	1219	1080	1080	1080
+TP53	intermediate	2385	1495	1495	1495
