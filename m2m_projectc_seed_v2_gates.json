@@ -1,0 +1,23 @@
+{
+  "gates": {
+    "BRCA1": {
+      "covered_vus": 355,
+      "all_three_tools": 355,
+      "pool_after_dedup": 347,
+      "reference_auc": 0.7050906795224977
+    },
+    "TP53": {
+      "covered_vus": 334,
+      "all_three_tools": 323,
+      "pool_after_dedup": 308,
+      "reference_auc": 0.7309294871794871
+    }
+  },
+  "input_sha256": {
+    "layer": "18b344800d4dc36c13ede8aec024299d0f4fae61596ea3b43864971d0d6ff2ce",
+    "BRCA1_key": "c0bf42692b1d05004f58baedc25bc552ffe5b7bfdba42bc372a7e2939666916e",
+    "TP53_key": "aecbb63e87023f68090d85ddb8939e08de0664a3f56bf1177a19cb87cbe594ca"
+  },
+  "top_n": 15,
+  "rows_written": 42
+}
