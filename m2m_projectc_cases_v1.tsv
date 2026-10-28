@@ -1,0 +1,11 @@
+gene	role	VariationID	substitution_label	residue	D	d_pctile	r_sift	r_cadd	r_am	sift_score	cadd_phred_max	am_pathogenicity	am_class	disagreement	sift_zero_tie	tool_consistency	T1_outcome	specific_disagreement
+BRCA1	seed	869097	A17G	17	2.4205	0.3689	0.1340	0.8847	0.3862	0.1400	26.2000	0.2506	likely_benign	0.7507	no		NA_join_not_done	CADD rank 0.885 vs SIFT rank 0.134
+BRCA1	seed	867789	E1731D	1731	1.4827	0.2666	0.2709	0.9942	0.7003	0.0300	32.0000	0.7337	likely_pathogenic	0.7233	no		NA_join_not_done	CADD rank 0.994 vs SIFT rank 0.271
+BRCA1	seed	867828	F43V	43	5.2723	0.9841	0.2709	0.8948	0.9712	0.0300	26.3000	0.9848	likely_pathogenic	0.7003	no		NA_join_not_done	AlphaMissense rank 0.971 vs SIFT rank 0.271
+BRCA1	anchor_pathogenic	37625	M1689R	1689	5.3619					0.0000	23.7000	0.9347			yes	3	NA_join_not_done	anchor, 3 of 3 tools agree with label; no pool ranks; SIFT 0.00, CADD 23.7, AM 0.935
+BRCA1	anchor_benign	865532	D1818N	1818	-4.8869					0.3100	18.4700	0.0888			no	3	NA_join_not_done	anchor, 3 of 3 tools agree with label; no pool ranks; SIFT 0.31, CADD 18.5, AM 0.089
+TP53	seed	1395667	D228N	228	-0.3301	0.2240	0.7679	0.9399	0.0649	0.0000	28.3000	0.1058	likely_benign	0.8750	yes		NA_join_not_done	CADD rank 0.940 vs AlphaMissense rank 0.065
+TP53	seed	1509915	E180D	180	0.1082	0.4383	0.7679	0.0942	0.8961	0.0000	17.4100	0.9843	likely_pathogenic	0.8019	yes		NA_join_not_done	AlphaMissense rank 0.896 vs CADD rank 0.094
+TP53	seed	406606	D184G	184	-0.5005	0.1607	0.1786	0.9562	0.2240	0.0800	29.3000	0.2792	likely_benign	0.7776	no		NA_join_not_done	CADD rank 0.956 vs SIFT rank 0.179
+TP53	anchor_pathogenic	100815	M246V	246	1.5649					0.0000	24.4000	0.9304			yes	3	NA_join_not_done	anchor, 3 of 3 tools agree with label; no pool ranks; SIFT 0.00, CADD 24.4, AM 0.930
+TP53	anchor_benign	406601	D186N	186	-0.5005					0.1900	19.9700	0.3448			no	2	NA_join_not_done	anchor, 2 of 3 tools agree with label; no pool ranks; SIFT 0.19, CADD 20.0, AM 0.345
