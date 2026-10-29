@@ -1,0 +1,60 @@
+{
+  "script_sha256": "c0cc9bfee5d3cdbbe386a8bad182cc1013c7b688520bc15e09be7b339baa3f37",
+  "output": "m2m_projectc_nonident_input_v1.tsv",
+  "output_sha256": "3e54150aea1f72f1f8c82b5b22576d8c95d29116935c8d87ed571d8046d7a563",
+  "D_definition": "DMU_LOGO from m2m_dmu_fourth_row_v1.py logic",
+  "expected_locked": {
+    "BRCA1": {
+      "n": 286,
+      "pos": 198,
+      "neg": 88,
+      "auc": 0.7051
+    },
+    "TP53": {
+      "n": 211,
+      "pos": 195,
+      "neg": 16,
+      "auc": 0.7309
+    }
+  },
+  "report": {
+    "BRCA1": {
+      "rows_before": 286,
+      "pos_before": 198,
+      "neg_before": 88,
+      "auc_D": 0.7050906795224977,
+      "rows_after": 274,
+      "distinct_substitutions": 274,
+      "substitutions_with_both_labels": 0,
+      "benign_after": 88,
+      "deleterious_after": 186,
+      "distinct_residues": 149
+    },
+    "TP53": {
+      "rows_before": 211,
+      "pos_before": 195,
+      "neg_before": 16,
+      "auc_D": 0.7309294871794871,
+      "rows_after": 198,
+      "distinct_substitutions": 198,
+      "substitutions_with_both_labels": 0,
+      "benign_after": 16,
+      "deleterious_after": 182,
+      "distinct_residues": 100
+    }
+  },
+  "sources": {
+    "layer": {
+      "path": "data/variant_layer_features_v3_q2corrected.csv",
+      "sha256": "18b344800d4dc36c13ede8aec024299d0f4fae61596ea3b43864971d0d6ff2ce"
+    },
+    "BRCA1": {
+      "path": ".\\brca1_variant_key_sift_cadd_am_v1.tsv",
+      "sha256": "c0bf42692b1d05004f58baedc25bc552ffe5b7bfdba42bc372a7e2939666916e"
+    },
+    "TP53": {
+      "path": ".\\tp53_variant_key_sift_cadd_am_v1.tsv",
+      "sha256": "aecbb63e87023f68090d85ddb8939e08de0664a3f56bf1177a19cb87cbe594ca"
+    }
+  }
+}
